@@ -18,13 +18,16 @@
 // the −normal face up, doors + drawer-box parts keep today's behaviour.
 //   custom flat  (u z, v x, n y)  → top up      custom front (u x, v y, n z) → front up
 //   case horizontal (bottom, tops) → top up      shelves (int_adj/fixed_shelf) → top up
+//   custom side  (u z, v y, n x)  → the −x (left) face up, so face_front (+x, the
+//     right face) is the one underneath: a pocket in the inner face of a panel
+//     standing LEFT of a cabinet (RHK6478 TC-12 pocket door notch, 2026-12-01).
 // ============================================================
 
-/** +1 when the part's +normal face is up as laid, else null (not handled). */
-export function handOpUpNormal(table: string, partKey: string, customOrientation?: string | null): 1 | null {
+/** +1 / −1 when the part's +normal / −normal face is up as laid, else null (not handled). */
+export function handOpUpNormal(table: string, partKey: string, customOrientation?: string | null): 1 | -1 | null {
   if (table === 'custom_parts') {
     const o = customOrientation ?? 'flat'
-    return o === 'flat' || o === 'front' ? 1 : null
+    return o === 'flat' || o === 'front' ? 1 : o === 'side' ? -1 : null
   }
   if (table === 'case_parts') {
     // Horizontal carcass panels. Gables, backs, shaped (side:/back:) panels and
@@ -36,6 +39,7 @@ export function handOpUpNormal(table: string, partKey: string, customOrientation
 }
 
 /** A hand op (no output_face) on the face that is DOWN as laid. */
-export function handOpOnDownFace(op: { output_face?: string | null; plane_kind?: string | null }, upNormal: 1 | null): boolean {
-  return op.output_face == null && op.plane_kind === 'face_back' && upNormal === 1
+export function handOpOnDownFace(op: { output_face?: string | null; plane_kind?: string | null }, upNormal: 1 | -1 | null): boolean {
+  if (op.output_face != null) return false
+  return (op.plane_kind === 'face_back' && upNormal === 1) || (op.plane_kind === 'face_front' && upNormal === -1)
 }

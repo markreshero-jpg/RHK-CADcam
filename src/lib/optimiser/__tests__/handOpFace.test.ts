@@ -34,7 +34,9 @@ describe('hand op faces', () => {
   it('Back face is the down face on flat / front custom parts, carcass horizontals and shelves only', () => {
     expect(handOpUpNormal('custom_parts', KEY, 'flat')).toBe(1)
     expect(handOpUpNormal('custom_parts', KEY, null)).toBe(1)
-    expect(handOpUpNormal('custom_parts', KEY, 'side')).toBeNull()
+    expect(handOpUpNormal('custom_parts', KEY, 'side')).toBe(-1)                         // left face up
+    expect(handOpOnDownFace({ plane_kind: 'face_front' }, -1)).toBe(true)               // right face = underneath
+    expect(handOpOnDownFace({ plane_kind: 'face_back' }, -1)).toBe(false)
     expect(handOpUpNormal('case_parts', 'case_bottom', null)).toBe(1)
     expect(handOpUpNormal('case_parts', 'case_full_top', null)).toBe(1)
     expect(handOpUpNormal('case_parts', 'case_left_side', null)).toBeNull()

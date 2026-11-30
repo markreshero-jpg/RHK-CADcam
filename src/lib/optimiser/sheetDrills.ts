@@ -275,7 +275,8 @@ export async function loadResolvedDrillOps(
   // Hand ops on the face that is down as laid (handOpFace.ts): Part Editor
   // 'Back face' on a flat panel = its underside. A custom part's frame depends
   // on its orientation, read here (only for parts that have such an op).
-  const handBack = [...drillOps, ...[...routesByKey.values()].flat()].filter(o => o.output_face == null && o.plane_kind === 'face_back')
+  // (face_front counts too: on a 'side' custom part it is the face underneath.)
+  const handBack = [...drillOps, ...[...routesByKey.values()].flat()].filter(o => o.output_face == null && (o.plane_kind === 'face_back' || o.plane_kind === 'face_front'))
   if (handBack.length) {
     const customIds = [...new Set(handBack.filter(o => o.source_table === 'custom_parts' && o.source_part_key?.startsWith('custom_')).map(o => o.source_part_key!.slice(7)))]
     const orient = new Map<string, string | null>()
