@@ -9,11 +9,12 @@ Project `fa0884a2-abd1-4370-adfa-a30044e88ef2` (defaults cloned from RHK6590: 2 
 | Room | Board | Parts | Held since | Why |
 |---|---|---|---|---|
 | Buffet | LX Board 33mm – Sublime Teak | WC-02 open unit: Left Gable, Right Gable (368 x 1468), Top Panel (368 x 1213), Fixed Shelf 1-3 (351.5 x 1213) = 6 | R3 2026-11-22 | Mark: 2 sheets at 53 / 44 % - nest with the next Teak rooms |
-| Buffet | LX Colour 16mm – Sublime Teak | WC-03 Left + Right Door (512.5 x 1467), WC-01 + WC-04 Filler (69 x 1472), WC-05 Shadowline (59 x 2343) = 5 | R3 2026-11-22 | Mark: 2 sheets at 60 / 4 % - nest with the next Teak rooms |
+| ~~Buffet~~ | ~~LX Colour 16mm – Sublime Teak~~ | ~~WC-03 Left + Right Door (512.5 x 1467), WC-01 + WC-04 Filler (69 x 1472), WC-05 Shadowline (59 x 2343) = 5~~ | R3 2026-11-22 | **Cut in R5 2026-12-02 with the Kitchen** |
 
 When they're cut, strike the row and note the run number. In Stage 2 tick the Buffet room's Teak parts
 (Buffet + material chip) alongside the next rooms' Teak.
 
+- **R5 2026-12-02 (Kitchen + the 5 held Buffet Teak 16 parts):** 320 parts, 41 sheets 84.4 % - Whiteboard 16.5 x 24, Satin Board 18 White x 10 (4 x **2750** for the 2572 / 2672 panels, programs named `_OC_2750_x_1211`, + 6 x 2415), LX Colour 16 Sublime Teak x 4 (Mark's 2400 x 800 offcut + 3 full sheets), HMR Packer 16.5 x 3. Mark checked Stage 5. CNCFiles `Kitchen R5` (material folders; 2750s in `Full sheet 2750 x 1211`, Teak offcut in `Offcut 2400 x 800`; cut sheets + labels (320) + .rhkrun in the run folder). No G-code warnings. Production PDFs (shop drawings / kick plan) not made yet.
 - **R4 2026-11-25 (US Hallway Linen + DS Linen + US Broom):** 70 parts, 15 sheets 79.3% - Whiteboard 16.5 x 12 (2415), Satin Board 18 White x 3 on **2750** sheets (linen doors 2574, broom door 2526, fillers 2574 / 2676). CNCFiles `Linen Broom R4`; PDF\Production `RHK6478 - Dune - US Hallway Linen DS Linen US Broom.pdf` + KICK PLAN + HARDWARE PICK LIST (3 rooms only). Kick plan: US Hallway Linen page has no spec block (shop drawings do).
 
 ## Sources
