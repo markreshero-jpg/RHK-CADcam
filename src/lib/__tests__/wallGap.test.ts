@@ -24,6 +24,18 @@ describe('wall gap', () => {
     expect(cabWallGap(cab(p, 180), walls[0], ref)).toBeCloseTo(50, 6)
   })
 
+  it('a minus gap sets the cabinet into the wall, and slides keep it', () => {
+    const p = wallAnchorPoint(walls[0], 1000, false, ref, -30)
+    expect(p).toEqual({ x: 1000, y: -30 })
+    const c = cab(p, 0)
+    expect(cabWallGap(c, walls[0], ref)).toBeCloseTo(-30, 6)
+    expect(cabWallGap(cab(slideAlongWall(c, walls[0], 2000), 0), walls[0], ref)).toBeCloseTo(-30, 6)
+    // back side: into the wall from its outer face
+    const b = wallAnchorPoint(walls[0], 1000, true, ref, -30)
+    expect(b.y).toBeCloseTo(-70, 6)
+    expect(cabWallGap(cab(b, 180), walls[0], ref)).toBeCloseTo(-30, 6)
+  })
+
   it('sliding along the wall keeps the gap', () => {
     const c = cab(wallAnchorPoint(walls[1], 500, false, ref, 180), 90)
     const moved = cab(slideAlongWall(c, walls[1], 1500), 90)

@@ -200,12 +200,13 @@ export default function CabinetPanel({ cabinet, wall, wallCabinets, room, roomRe
               </div>
               {roomRef && (
                 <div>
-                  <p className="text-[9px] text-gray-500 mb-0.5">Off wall</p>
+                  <p className="text-[9px] text-gray-500 mb-0.5" title="Back of the cabinet to the wall face. A minus value sets it into the wall (a recess or niche).">Off wall</p>
                   <CalcInput
                     value={cabWallGap(cabinet, wall, roomRef)}
                     decimals={1}
                     onCommit={v => {
-                      const p = wallAnchorPoint(wall, cabT(cabinet, wall), cabWallSide(cabinet, wall) === 'back', roomRef, Math.max(0, v))
+                      // Minus = set INTO the wall (Mark 2026-12-01: cupboards / panels recessed into a wall).
+                      const p = wallAnchorPoint(wall, cabT(cabinet, wall), cabWallSide(cabinet, wall) === 'back', roomRef, v)
                       onUpdate(cabinet.id, { pos_x: p.x, pos_y: p.y })
                     }}
                     className={inp + ' text-right'} />

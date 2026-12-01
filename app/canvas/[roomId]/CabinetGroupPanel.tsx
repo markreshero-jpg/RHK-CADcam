@@ -90,7 +90,7 @@ export default function CabinetGroupPanel({ cabinets, wallCabinets, walls, room,
   const setOffWall = (v: number) => {
     if (!wall || !roomRef) return
     onUpdateEach(cabinets.map(c => {
-      const p = wallAnchorPoint(wall, cabT(c, wall), cabWallSide(c, wall) === 'back', roomRef, Math.max(0, v))
+      const p = wallAnchorPoint(wall, cabT(c, wall), cabWallSide(c, wall) === 'back', roomRef, v)   // minus = set into the wall
       return { id: c.id, u: { pos_x: p.x, pos_y: p.y } }
     }))
   }
@@ -167,7 +167,7 @@ export default function CabinetGroupPanel({ cabinets, wallCabinets, walls, room,
               )}
             </div>
             <p className="text-[10px] text-gray-600 mt-1.5 leading-snug">
-              Edit Left / Right to slide the group along the wall. Up / Down are read-only — vertical position is set by cabinet type (base on the floor, wall units from the soffit). Off wall shows when they all stand off the wall by the same amount; editing it moves them together.
+              Edit Left / Right to slide the group along the wall. Up / Down are read-only — vertical position is set by cabinet type (base on the floor, wall units from the soffit). Off wall shows when they all stand off the wall by the same amount; editing it moves them together. A minus value sets them into the wall.
             </p>
           </div>
         )}
