@@ -56,6 +56,43 @@ shelf; room 2190 long; urgent). Quote Issue 2 Rev A 14/10/2026 $2,227 ex: Elegan
 - Approval PDF saved to PDF\Drawings to be Approved (oak-top version moved to _Superseeded); reply draft to Georgie in
   the QUOTE RHK6547 thread (PDF to attach by hand).
 
+## Rev 6 (Mark 2026-12-02): Georgie's reply 23.11.26 - room 2185, stone top 600 deep
+- Georgie 23/11: good to go with production, room length 2185, F&P washer WH9060P4 + dryer DH9060P2 + stack kit 428122,
+  wants a lead time (not answered yet).
+- Room 2190 -> 2185: Wall 2 length, Wall 3 pos_x, BC-02 982 -> 977, BC-03 filler offset 2167, KICK 1 + floating shelf
+  WC-03 1500 -> 1495, sink + tap re-centred on BC-02 (1678.5). `_tmp-6547-rev6.mjs`. Resolver 0 issues.
+- Stone top drawn 620 -> 600 deep (1495 x 600). The 620 was never specified: it was our standard 20 past the doors
+  (580 + 18 + 2 + 20). 600 = flush with the doors and the TEPF panels. Stone is by others.
+- CAD updated in place (site notes, right-hand height dims, sink notes). "W/D MODELS TBC" cloud left on.
+- W/D fit check (opening 654 W x 1770 H x 600 D): washer 850 x 600 x 655, dryer 840-855 x 600 x 665 (F&P wants 640 W,
+  705 D in a cupboard, 20 clear top / sides / rear). Width OK. Height OK only if the kit adds <= 50 (kit height not
+  found). Depth: machines sit 55-65+ proud of the 600 panels. F&P stacking sheet 428355A lists kit 428122 for
+  DH8060P / DE8060P only; DH9060 = kit 428159. Not yet raised with Georgie.
+- Approval PDF NOT re-saved after rev 6.
+
+## Rev 7 (Mark 2026-12-02): 600 top with a 20 overhang, handles by owner
+- Stone top stays 1495 x 600. BC-01 / BC-02 / KICK 1 carcass 580 -> 560 (560 + 18 door + 2 = 580 door face, top 20 past),
+  BC-03 filler 560 -> 540. End panels TC-01 / TC-02 stay 600 (top flush with TC-02). `_tmp-6547-rev7.mjs`. Resolver 0 issues.
+- Handles by owner (Mark): spec block HANDLES = By owner. Door zones stay handle 'none'.
+- Stack kit check: F&P SG page gives kit 428122 as 50 high (a quick reference guide says 80), compatible DH9060P + WH9060P;
+  F&P NZ page gives kit 428159 as 65 high, names DH9060P2. Stack = 850 + kit + 840-855 dryer: 1740-1755 with a 50 kit
+  (15-30 under the 1770 overhead), 1770-1785 with 80 (does not fit). Added height not confirmed by F&P. Not raised with Georgie.
+- Approval PDF NOT re-saved after rev 6 / 7.
+
+## Rev 9 (Mark 2026-12-02): production
+- Mark replied to Georgie himself. "W/D MODELS TBC" cloud + note deleted (Mark), shelf "height TBC" wording dropped.
+- Prenest FIX: TC-01 / TC-02 applied panel back edge untaped (edge_left false), re-resolved. Prenest all clear.
+  `_tmp-6547-rev9.mjs`.
+- Production PDFs saved to `_JOBS\RHK6500 - 6599\RHK6547- Fez- Catalina\PDF\Production`:
+  `RHK6547 - Fez Con - Catalina Laundry - Shop Drawings.pdf` + `... Shop Drawings KICK PLAN.pdf`.
+- Optimiser taken to Stage 5 in the browser for Mark to check; Stage 6 / 7 + CNCFiles still to do.
+
+## Rev 8 (Mark 2026-12-02): overhead 570, stack opening 1800
+- WC-01 600 -> 570 high (1800-2370), stack opening 654 x 1800 so the F&P stack fits with either kit (850 + up to 80 + 850
+  = 1780, 20 clear). Depth OK per Mark (machines sit proud of the 600 panels). Floating shelf stays at 1770 (Mark), no
+  longer in line with the overhead. `_tmp-6547-rev8.mjs`. CAD: stack space note 1800H, left height dims, site notes.
+  Resolver 0 issues. Approval PDF still not re-saved.
+
 ## Rev 5 (Mark 2026-11-16): sink cut-out in the stone top
 - Ohelu sink fixture cut_benchtop true -> 420 x 420 cut-out derived in the stone "Laundry top" (stone by others, not ours to
   machine). Dashed CAD outline removed (the real cut shows); note "SINK CUT-OUT 420 x 420 BY OTHERS" kept. Tap hole not cut.
