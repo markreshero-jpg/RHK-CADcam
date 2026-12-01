@@ -97,7 +97,7 @@ export function insetReveals(
   return {
     left:   (r.SCRL ?? 0) + (cab.left_side_material  ?? cab.material).DZ + g,
     right:  (r.SCRR ?? 0) + (cab.right_side_material ?? cab.material).DZ + g,
-    bottom: (r.SCRBT ?? 0) + (bottomType === 'none' ? 0 : t) + g,
+    bottom: (r.SCRBT ?? 0) + (bottomType === 'none' ? 0 : t + Math.max(0, Number(r.BOTUP) || 0)) + g,
     top:    (r.SCRT ?? 0) + topT + g,
   }
 }

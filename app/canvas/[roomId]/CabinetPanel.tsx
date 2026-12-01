@@ -321,6 +321,30 @@ export default function CabinetPanel({ cabinet, wall, wallCabinets, room, roomRe
             </div>
           )
         })()}
+        {/* Bottom up — rule_overrides.BOTUP: the bottom (back + interior with it) set up off the gables' bottom edge. */}
+        {cabinet.has_carcass && !cabinet.is_kick_assembly && cabinet.bottom_type !== 'none' && (() => {
+          const cur = typeof (cabinet.rule_overrides ?? {}).BOTUP === 'number' ? (cabinet.rule_overrides as Record<string, number>).BOTUP : null
+          const put = (v: number | null) => {
+            const next = { ...(cabinet.rule_overrides ?? {}) } as Record<string, unknown>
+            if (v != null && v > 0) next.BOTUP = v
+            else delete next.BOTUP
+            void onUpdate(cabinet.id, { rule_overrides: next as typeof cabinet.rule_overrides })
+          }
+          return (
+            <div data-tour="bottom-up">
+              <label className={lbl}>Bottom up (mm)</label>
+              <CalcInput
+                value={cur}
+                decimals={1}
+                placeholder="0"
+                title="Sets the bottom up off the gables' bottom edge (the back and the inside go up with it), so the gables can be scribed to the floor. Clear for flush"
+                onCommit={v => put(v)}
+                onClear={() => put(null)}
+                className={inp + ' text-right'}
+              />
+            </div>
+          )
+        })()}
         {/* Back (z_ubo U1) — rule_overrides.BACK_TYPE */}
         {cabinet.has_carcass && !cabinet.is_kick_assembly && (() => {
           const cur = (cabinet.rule_overrides ?? {}).BACK_TYPE

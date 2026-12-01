@@ -191,6 +191,11 @@ export interface ConstructionRules {
   // Cabinet layer only: the back panel stops this high (mm up from the cabinet
   // bottom) instead of running to the top. 0 / unset = full height.
   BKTOP?:    number
+  // Cabinet layer only: the bottom (and the back + interior standing on it) sits
+  // this far above the gables' bottom edge, so the gables can be scribed to the
+  // floor (Mark, RHK6478 island box-outs, 2026-12-02). 0 / unset = flush. Nothing
+  // to set up with Bottom Type none.
+  BOTUP?:    number
 
   // Internal — adjustable shelf
   ADJSB_F:  number   // adj shelf setback front

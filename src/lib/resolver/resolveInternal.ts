@@ -106,7 +106,7 @@ export function resolveInternalParts(
   const DX  = cab.DX
   const DY  = cab.DY
   const DZ  = cab.DZ
-  const { TK, floorT } = caseFloor(cab, r)   // floorT: bottom panel (0 with Bottom Type none)
+  const { TK, floorT, up: botUp } = caseFloor(cab, r)   // floorT: bottom panel (0 with Bottom Type none)
   const sid = cab.shelf_material.id
   const mid = cab.material.id
   // Vertical dividers: their own board when the 'divider' role is set, else the carcass.
@@ -119,13 +119,13 @@ export function resolveInternalParts(
   const TR  = cab.right_side_material?.DZ ?? T
   const intW = DX - TL - TR - r.SCRL - r.SCRR     // interior width
   const topT = caseTopT(cab, r)               // 0 with Top Type none
-  const intH = DY - TK - floorT - topT - r.SCRT - r.SCRBT   // interior height
+  const intH = DY - TK - floorT - topT - r.SCRT - r.SCRBT - botUp   // interior height (BOTUP lifts the floor)
   const BT   = caseBackT(cab, r)                // back panel thickness (0 = no back)
   const intD = DZ - r.SCRBK - BT                // interior depth
 
   // Interior origin (cabinet coordinates)
   const intLeft   = TL + r.SCRL       // X of interior left face
-  const intBottom = TK + floorT + r.SCRBT  // Y of interior bottom face
+  const intBottom = TK + floorT + r.SCRBT + botUp  // Y of interior bottom face
   const intBack   = r.SCRBK + BT      // Z of interior back face (back panel inner face)
 
   if (intW <= 0) {

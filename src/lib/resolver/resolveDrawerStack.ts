@@ -213,7 +213,7 @@ export function resolveDrawerStacks(
     (cab.assembly_class === 'base' || cab.assembly_class === 'tall' ||
      cab.assembly_class === 'base_corner' || cab.assembly_class === 'tall_corner')
     ? r.TOEH : 0
-  const internalFloorY = TK + (floor.floating ? floor.floorT : T) + r.SCRBT
+  const internalFloorY = TK + (floor.floating ? floor.floorT : T) + r.SCRBT + floor.up
   // System drawers: every box sits this far above the bottom of its own front —
   // the lowest drawer's offset (its front covers the bottom panel) — so the
   // front-fixing holes (measured up from the front bottom, 64 on Dragon Pro)

@@ -2396,6 +2396,17 @@ export const LESSONS: TutorialLesson[] = [
       body: 'The turn shows in 3D, Top, Elevation and Side, and on the room plan, elevations and prints. The part itself is cut the same size: only where it sits changes. The same three boxes are on the Overrides tab and in the Part Editor.',
       canvas: true, done: c => c.cabEditorOpen },
   ]},
+  // Appended 2026-12-02 (Bottom up, rule BOTUP, RHK6478 island box-outs).
+  { id: 'bottom_up', level: 'intermediate', topic: 'cabinets', title: 'Set the bottom up so the gables can be scribed',
+    blurb: 'Lift a cabinet bottom off the floor line while the gables stay full height, so the gables can be scribed to an uneven floor.',
+    keywords: 'bottom up set up raise lift scribe gables floor packer box out carcass bottom sits up botup', steps: [
+    { id: 'pick', title: 'Select the cabinet',
+      body: 'Click a cabinet that sits on the floor with no kick (a box-out or packer carcass, a tall on the floor). In the panel on the left, find Bottom up (mm) under Bottom Type.',
+      canvas: true, done: c => c.selected?.type === 'cabinet' },
+    { id: 'set', title: 'Type the set-up',
+      body: 'Type how far the bottom sits above the gables’ bottom edge, e.g. 16.5, and press Enter. The gables stay the same height. The bottom moves up, the back gets shorter by the same amount, and shelves and drawers inside move up with the floor. The joint holes in the gables follow the bottom. Clear the box to put the bottom back flush. It does nothing on a cabinet with Bottom Type set to no bottom.',
+      canvas: true, done: c => c.cabinets.some(cab => Number((cab.rule_overrides as Record<string, unknown> | null)?.BOTUP ?? 0) > 0) },
+  ]},
 ]
 
 export const stepKey = (lesson: TutorialLesson, step: TutorialStep) => `${lesson.id}/${step.id}`

@@ -19,13 +19,16 @@ export function caseBackT(cab: CabinetInput, r: ConstructionRules): number {
  *  thickness of the carcass bottom, so the interior floor is at
  *  Y = TK + SCRBT + floorT. A floating cabinet has no kick. Bottom Type 'none'
  *  → floorT 0: dividers / fixed-shelf splits run down to the gables' bottom edge
- *  (Mark, RHK6339 J07 WC-01, 2026-11-12). */
+ *  (Mark, RHK6339 J07 WC-01, 2026-11-12).
+ *  `up` = BOTUP: the bottom (with the back + interior on it) set up off the
+ *  gables' bottom edge so the gables can be scribed to the floor; 0 with no bottom. */
 export function caseFloor(cab: CabinetInput, r: ConstructionRules): {
-  TK: number; floorT: number; floating: boolean
+  TK: number; floorT: number; floating: boolean; up: number
 } {
   const floating = !!r.FLOAT
   const noBottom = (cab.bottom_type ?? r.BOTTOM_TYPE ?? 'full') === 'none'
-  return { TK: floating || !cab.has_toekick ? 0 : r.TOEH, floorT: noBottom ? 0 : cab.material.DZ, floating }
+  const up = noBottom ? 0 : Math.max(0, Number(r.BOTUP) || 0)
+  return { TK: floating || !cab.has_toekick ? 0 : r.TOEH, floorT: noBottom ? 0 : cab.material.DZ, floating, up }
 }
 
 /** Thickness the top takes off the interior: 0 when Top Type is 'none', so
@@ -61,7 +64,7 @@ export function resolveCaseParts(
   const hasBack  = backType === 'panel'
 
   // Floating (z_floating): no kick; a normal carcass bottom between the gables.
-  const { TK, floating } = caseFloor(cab, r)
+  const { TK, floating, up: botUp } = caseFloor(cab, r)
 
   const sideT   = sideMat.DZ
   const leftT   = leftMat.DZ
@@ -181,7 +184,7 @@ export function resolveCaseParts(
     DY: botW,
     DZ: bottomT,
     X:  botX,
-    Y:  TK + r.SCRBT,
+    Y:  TK + r.SCRBT + botUp,
     Z:  botZstart,
     AX: 0, AY: 0, AZ: 0,
     material_id: bottomMat.id,
@@ -194,7 +197,7 @@ export function resolveCaseParts(
     if (RD <= 0) {
       errors.push({ code: 'INVALID_RAIL_DEPTH', message: 'RD must be > 0 for bottom rails', part: 'bottom_front_rail' })
     } else {
-      const rail = { DX: RD, DY: botW, DZ: bottomT, X: botX, Y: TK + r.SCRBT, AX: 0, AY: 0, AZ: 0, material_id: bottomMat.id }
+      const rail = { DX: RD, DY: botW, DZ: bottomT, X: botX, Y: TK + r.SCRBT + botUp, AX: 0, AY: 0, AZ: 0, material_id: bottomMat.id }
       parts.push({ part_key: 'bottom_front_rail', ...rail, Z: botZstart + botDepth - RD, edge_band: edgeSidesToBanding(edging.bottom, ebId) })
       parts.push({ part_key: 'bottom_back_rail',  ...rail, Z: botZstart, edge_band: edgeSidesToBanding([], ebId) })
     }
@@ -208,7 +211,8 @@ export function resolveCaseParts(
   // stores Y = bottom top − 18.
   // No bottom (Bottom Type none): nothing to stand on, so the back runs down to
   // the gables' bottom edge, TK + SCRBT (Mark, 2026-11-05, RHK6592 WC-03).
-  const backY = bottomBackJoin === 'butts_into_back' || bottomType === 'none' ? TK + r.SCRBT - backT : TK + r.SCRBT + bottomT - backT
+  // BOTUP lifts the bottom, and the back with it (botUp is 0 with no bottom).
+  const backY = (bottomBackJoin === 'butts_into_back' || bottomType === 'none' ? TK + r.SCRBT - backT : TK + r.SCRBT + bottomT - backT) + botUp
 
   // Top joinery trims the back's top face by topT when the top sits over it.
   // SCRT: back panel stops at DY - SCRT (scribe material on sides above).
