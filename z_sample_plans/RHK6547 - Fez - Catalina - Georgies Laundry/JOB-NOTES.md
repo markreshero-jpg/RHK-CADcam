@@ -85,7 +85,10 @@ shelf; room 2190 long; urgent). Quote Issue 2 Rev A 14/10/2026 $2,227 ex: Elegan
   `_tmp-6547-rev9.mjs`.
 - Production PDFs saved to `_JOBS\RHK6500 - 6599\RHK6547- Fez- Catalina\PDF\Production`:
   `RHK6547 - Fez Con - Catalina Laundry - Shop Drawings.pdf` + `... Shop Drawings KICK PLAN.pdf`.
-- Optimiser taken to Stage 5 in the browser for Mark to check; Stage 6 / 7 + CNCFiles still to do.
+- PRODUCTION R1 2026-12-02 (Mark checked Stage 5): 42 parts, 6 sheets 2415 x 1211 - Whiteboard 16.5 x 3 (87 / 93 / 66 %),
+  LX Elegant Oak 18 x 3 (90 / 89 / 7 %; sheet 3 = 2 kick face JOIN pieces + bulkhead fascia). Floating shelf cleats hand cut.
+  Files: `CNCFiles\RHK6547 - Fez Con - Catalina Vanities\Laundry\` (16mm Whiteboard, 18mm Lx Elegant Oak ABS Grain,
+  cut sheets + labels PDFs, RHK6547-R1.rhkrun).
 
 ## Rev 8 (Mark 2026-12-02): overhead 570, stack opening 1800
 - WC-01 600 -> 570 high (1800-2370), stack opening 654 x 1800 so the F&P stack fits with either kit (850 + up to 80 + 850
