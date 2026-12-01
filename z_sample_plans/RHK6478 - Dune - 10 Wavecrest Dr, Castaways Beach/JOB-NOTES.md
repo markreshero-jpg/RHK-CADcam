@@ -2,6 +2,8 @@
 
 Project `fa0884a2-abd1-4370-adfa-a30044e88ef2` (defaults cloned from RHK6590: 2 Pac Flat 18mm). 2pac colour = **Dulux White Beach Quarter (25W)** (Darby 2026-11-11): new row `747d491f` on the 2 Pac Satin 18mm range, finish Satin 30% (range default), swapped from "2 Pac - Colour TBC" on the project, Laundry / Buffet / WIP / Kitchen rooms and the Laundry WC-07 / WC-08 per-front colours (`_tmp-6478-25w.mjs`). The TBC row stays (RHK6563 Costello uses it).
 
+**Stone = YDL Bella Oro on every stone top (Mark 2026-12-01)**, Kitchen + Master WIR island included (were "stone TBA / TBC"). Job material Stone Slab -> "20mm Stone – YDL Bella Oro" (`bea5eb66`, Mineral Ultimate 9938, Polished, slab photo) in `job_benchtop_materials`, so all 13 tops take it; Kitchen + Master WIR spec blocks and top notes reworded. Study / DS TV Unit tops stay 33 Sublime Teak. [ ] Stone quotes (Embassy 10400, Axxon 22488, 27/5/2026) and the joinery quote are priced on Stone Ambassador Zenith Signature - requote on Bella Oro.
+
 ## ⚠ Still to cut - held back from a nest (check before EVERY nest on this job)
 
 | Room | Board | Parts | Held since | Why |
