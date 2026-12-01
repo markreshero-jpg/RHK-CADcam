@@ -7,6 +7,10 @@ import type { ResolvedCabinet } from '../resolver/types'
 import { centroid, wallMitreCorners, wallEnd, wallInwardNormal, cabWallPerp, cabinetToPlan } from '../geometry'
 import { cabinetCorners } from '../canvasSnap'
 import { fixtureCorners } from '../fixtureGeometry'
+import { tkPlanBox, tkPlanCorners } from '../jointDrilling'
+import { customExtents, customTurnedOutline } from '../customPartBox'
+import { kickPartItem } from '../displayLayers/registry'
+import { customPartItem } from '../displayLayers/customPartKinds'
 import { addOutline, type SnapGeometry } from './cadSnap'
 import {
   type Pt, type TextGeom, type LineGeom, type BoxGeom, type DimGeom,
@@ -15,7 +19,7 @@ import {
 } from './geometry'
 import { resolveStyle } from './style'
 
-export function planSnapGeometry({ walls, cabinets, resolved, fixtures, benchtops, annotations, paperToFrame }: {
+export function planSnapGeometry({ walls, cabinets, resolved, fixtures, benchtops, annotations, paperToFrame, show }: {
   walls:        Wall[]
   cabinets:     CabinetInstance[]
   resolved?:    Map<string, ResolvedCabinet>
@@ -24,8 +28,11 @@ export function planSnapGeometry({ walls, cabinets, resolved, fixtures, benchtop
   annotations:  RoomAnnotation[]
   /** frame mm per paper mm (text block size). */
   paperToFrame: number
+  /** Display-layer gate for kick boards + added parts (default: all on). */
+  show?:        (item: string) => boolean
 }): SnapGeometry {
   const g: SnapGeometry = { segs: [], points: [] }
+  const showOn = (item: string) => !show || show(item)
   const cx = centroid(walls)
   const wallById = new Map(walls.map(w => [w.id, w]))
 
@@ -39,13 +46,28 @@ export function planSnapGeometry({ walls, cabinets, resolved, fixtures, benchtop
     if (!wall) continue
     const [bl, br, fl, fr] = cabinetCorners(c, wall, cx)
     addOutline(g, [bl, br, fr, fl], 'cabinets', true, undefined, true)
-    // Door / drawer fronts at their true thickness and position (unturned zones).
-    const zones = resolved?.get(c.id)?.face_zones ?? []
-    if (!zones.length) continue
+    const rp = resolved?.get(c.id)
+    if (!rp) continue
     const toPlan = cabinetToPlan(c, wall, cabWallPerp(c, wall, wallInwardNormal(wall, cx)))
-    for (const z of zones) {
+    // Door / drawer fronts at their true thickness and position (unturned zones).
+    for (const z of rp.face_zones ?? []) {
       if (z.AY || !(z.DX > 0) || !(z.DZ > 0)) continue
       addOutline(g, [toPlan(z.X, z.Z), toPlan(z.X + z.DX, z.Z), toPlan(z.X + z.DX, z.Z + z.DZ), toPlan(z.X, z.Z + z.DZ)], 'fronts', true)
+    }
+    // Every kick board (faces, backs, spreaders, returns; joined kicks too) at its true
+    // corners, and the added parts (fillers, panels) — the ones the layer set draws.
+    for (const p of rp.toekick_parts ?? []) {
+      if (!showOn(kickPartItem(p.part_key))) continue
+      const b = tkPlanBox(p)
+      if (b.w > 0 && b.d > 0) addOutline(g, tkPlanCorners(p).map(q => toPlan(q.x, q.z)), 'cabinets', true)
+    }
+    for (const p of rp.custom_parts ?? []) {
+      if (!p.show_in_room || !showOn(customPartItem(p))) continue
+      const { ex, ez } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
+      if (!(ex > 0) || !(ez > 0)) continue
+      const x = Number(p.x), z = Number(p.z)
+      const pts: [number, number][] = customTurnedOutline(p, 'xz') ?? [[x, z], [x + ex, z], [x + ex, z + ez], [x, z + ez]]
+      addOutline(g, pts.map(([a, b]) => toPlan(a, b)), 'cabinets', true)
     }
   }
 

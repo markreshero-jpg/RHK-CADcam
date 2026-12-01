@@ -7,7 +7,7 @@
 // Every change takes one undo snapshot first (shared canvas history) and is saved to
 // room_annotations straight away; style edits from the ribbon are debounced.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { RoomAnnotation, AnnotationKind, Room } from '@/src/lib/types'
 import {
   type AnnotFrame, type Pt, type TextGeom, type Box,
@@ -222,7 +222,7 @@ export const DB_ANNOT_STORE: AnnotStore = {
 
 export function useAnnotationTool({
   room, annotations, setAnnotations, captureSnapshot, owner, frame, paper, zoom, active,
-  toWorld, snap, enterCad, exitCad, store, tools, selectable, layerId, layerColorOf,
+  toWorld: toWorldNow, snap: snapNow, enterCad, exitCad, store, tools, selectable, layerId, layerColorOf,
 }: {
   room:            Room
   /** The drawing being annotated (plan, or one side of one wall — A6): new notes go to
@@ -256,6 +256,15 @@ export function useAnnotationTool({
   /** A CAD layer's colour (ByLayer), for the ribbon's swatches. */
   layerColorOf?:   (id: string | null) => string | undefined
 }) {
+  // The view's pointer mapping and snap change with every pan / zoom. Drags and a carried
+  // dim listen on the window from the moment they start, so they read the latest through
+  // refs — else a zoom mid-move kept the old pan / zoom and the snaps landed off the cursor.
+  const toWorldRef = useRef(toWorldNow)
+  const snapRef = useRef(snapNow)
+  const zoomRef = useRef(zoom)
+  useLayoutEffect(() => { toWorldRef.current = toWorldNow; snapRef.current = snapNow; zoomRef.current = zoom })
+  const toWorld = useCallback((e: { clientX: number; clientY: number }) => toWorldRef.current(e), [])
+  const snap = useCallback((p: Pt, prev: Pt | null, exclude: ReadonlySet<string>, own?: SnapGeometry) => snapRef.current(p, prev, exclude, own), [])
   const selectableRef = useRef(selectable)
   useEffect(() => { selectableRef.current = selectable }, [selectable])
   const layerIdRef = useRef(layerId ?? null)
@@ -1258,7 +1267,7 @@ export function useAnnotationTool({
         const pts = [...cur.pts]
         for (const e of evs.length ? evs : [ev]) {
           const p = toFrame(e, false), last = pts[pts.length - 1]
-          if (Math.hypot(p.x - last.x, p.y - last.y) * zoom * frame.s >= gap) pts.push(p)
+          if (Math.hypot(p.x - last.x, p.y - last.y) * zoomRef.current * frame.s >= gap) pts.push(p)
         }
         if (pts.length === cur.pts.length) return
         const next = { kind: 'sketch' as const, pts }
@@ -1415,7 +1424,7 @@ export function useAnnotationTool({
       if (!cur) return
       if (cur.kind === 'erase') { finishErase(cur); return }
       if (cur.kind === 'sketch') {   // SK1: thin and save as a freehand line
-        const px = 1 / (zoom * frame.s)
+        const px = 1 / (zoomRef.current * frame.s)
         const end = toFrame(ev, false)
         const raw = Math.hypot(end.x - cur.pts[cur.pts.length - 1].x, end.y - cur.pts[cur.pts.length - 1].y) > 0 ? [...cur.pts, end] : cur.pts
         // SK2: Tidy thins to ~0.5 screen px; As drawn only drops points that sit on a

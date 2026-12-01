@@ -59,7 +59,8 @@ describe('helpers', () => {
 })
 
 import { planSnapGeometry } from '../annotations/planSnapGeometry'
-import type { RoomFixture, RoomAnnotation } from '../types'
+import type { RoomFixture, RoomAnnotation, Wall, CabinetInstance } from '../types'
+import type { ResolvedCabinet } from '../resolver/types'
 
 describe('planSnapGeometry', () => {
   it('collects fixtures and notes, tagged by source and owner', () => {
@@ -69,6 +70,21 @@ describe('planSnapGeometry', () => {
     expect(g.points.filter(p => p.src === 'fixtures' && p.kind === 'centre')).toEqual([{ p: { x: 300, y: 300 }, kind: 'centre', src: 'fixtures', owner: undefined }])
     expect(g.segs.filter(s => s.owner === 'n1')).toHaveLength(1)
     expect(cadSnap({ x: 251, y: 1004 }, g, DEFAULT_CAD_SNAP, 20).kind).toBe('mid')
+  })
+  it('adds kick boards and added parts, gated by the layer set', () => {
+    const wall = { id: 'w', pos_x: 0, pos_y: 0, length: 3000, angle: 0, thickness: 90 } as unknown as Wall
+    const cab = { id: 'c', wall_id: 'w', pos_x: 0, pos_y: 0, dx: 600, dy: 870, dz: 560 } as unknown as CabinetInstance
+    const rp = {
+      face_zones: [],
+      toekick_parts: [{ part_key: 'kick_front_face', X: 0, Y: 0, Z: 480, DX: 150, DY: 600, DZ: 16 }],
+      custom_parts: [{ orientation: 'front', dx: 50, dy: 720, dz: 16, x: 600, y: 150, z: 544, show_in_room: true, library_key: 'filler_strip' }],
+    } as unknown as ResolvedCabinet
+    const args = { walls: [wall], cabinets: [cab], resolved: new Map([['c', rp]]), fixtures: [], benchtops: [], annotations: [], paperToFrame: 20 }
+    const base = planSnapGeometry({ ...args, resolved: new Map() }).points.length
+    const all = planSnapGeometry(args).points.length
+    expect(all - base).toBe(16)   // 2 outlines x (4 corners + 4 mids)
+    expect(planSnapGeometry({ ...args, show: i => i !== 'kick_faces' }).points.length - base).toBe(8)
+    expect(planSnapGeometry({ ...args, show: () => false }).points.length).toBe(base)
   })
 })
 

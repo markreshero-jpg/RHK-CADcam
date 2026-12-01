@@ -16,7 +16,8 @@ import { cadSnap, addOutline, type CadSnapSettings, type SnapGeometry } from '@/
 import { planSnapGeometry } from '@/src/lib/annotations/planSnapGeometry'
 import { withFieldsFilled, annotationsBounds, type CadFieldValues } from '@/src/lib/annotations/blocks'
 import { placeItemCad, asAnnotationRows, ownerId, sheetItemCadView, ITEM_CAD_FIELDS, type ItemCadTarget } from '@/src/lib/annotations/itemCad'
-import { caseBox } from '@/src/lib/jointDrilling'
+import { caseBox, tkBoxAABB } from '@/src/lib/jointDrilling'
+import { customExtents } from '@/src/lib/customPartBox'
 import { bifoldTracks, trackProfile } from '@/src/lib/resolver/resolveBifold'
 import { SNAP_PX } from '@/src/lib/geometry'
 import { useAnnotationTool } from './useAnnotationTool'
@@ -99,6 +100,14 @@ export function useCabinetCad({ ctx, cabinet, rp, sheet = 'front', viewOn, onEnt
   const snapRoom = useMemo<SnapGeometry>(() => {
     const g: SnapGeometry = { segs: [], points: [] }
     const rect = (b: Box, src: 'cabinets' | 'fronts') => addOutline(g, boxPts(b), src, true, undefined, true)
+    // Kick boards and added parts (fillers, panels), as cabinet-space boxes, on every sheet.
+    const extras = [
+      ...(rp?.toekick_parts ?? []).map(tkBoxAABB),
+      ...(rp?.custom_parts ?? []).filter(p => p.show_in_room).map(p => {
+        const { ex, ey, ez } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
+        return { x: Number(p.x), y: Number(p.y), z: Number(p.z), w: ex, h: ey, d: ez }
+      }),
+    ].filter(b => b.w > 0 && b.h > 0 && b.d > 0)
     if (sheet === 'front') {
       rect({ minX: 0, maxX: cabinet.dx, minY: -cabinet.dy, maxY: 0 }, 'cabinets')
       for (const z of rp?.face_zones ?? []) {
@@ -106,6 +115,7 @@ export function useCabinetCad({ ctx, cabinet, rp, sheet = 'front', viewOn, onEnt
         const r = zoneElevRect(z)
         rect({ minX: r.ex, maxX: r.ex + r.ew, minY: -r.ey, maxY: -(r.ey - r.eh) }, 'fronts')
       }
+      for (const b of extras) rect({ minX: b.x, maxX: b.x + b.w, minY: -(b.y + b.h), maxY: -b.y }, 'cabinets')
       return g
     }
     // A cabinet-space box → this sheet's frame (top: x, z; side: z, y down).
@@ -114,6 +124,7 @@ export function useCabinetCad({ ctx, cabinet, rp, sheet = 'front', viewOn, onEnt
       : { minX: b.z, maxX: b.z + b.d, minY: -(b.y + b.h), maxY: -b.y }, src)
     rect(sheet === 'top' ? { minX: 0, maxX: cabinet.dx, minY: 0, maxY: cabinet.dz } : { minX: 0, maxX: cabinet.dz, minY: -cabinet.dy, maxY: 0 }, 'cabinets')
     for (const p of rp?.case_parts ?? []) if (!p.AY) put(caseBox(p), 'cabinets')
+    for (const b of extras) put(b, 'cabinets')
     for (const z of rp?.face_zones ?? []) {
       if (z.face_type === 'open' || z.AY) continue
       put({ x: z.X, y: z.Y, z: z.Z, w: z.DX, h: z.DY, d: z.DZ }, 'fronts')

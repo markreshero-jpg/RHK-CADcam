@@ -951,7 +951,8 @@ export default function CanvasClient({ project: initProject, room: initRoom, wal
   // kept in a ref (read per move), so handing them over never re-renders the canvas.
   const cadSnapPlan = useMemo(() => mode !== 'cad' || canvasView !== 'plan' ? EMPTY_SNAP_GEOMETRY : planSnapGeometry({
     walls, cabinets, resolved: planResolvedParts, fixtures, benchtops, annotations: [], paperToFrame: annotScale,
-  }), [mode, canvasView, walls, cabinets, planResolvedParts, fixtures, benchtops, annotScale])
+    show: item => planLayers.show(item),
+  }), [mode, canvasView, walls, cabinets, planResolvedParts, fixtures, benchtops, annotScale, planLayers])
   const cadSnapElevRef = useRef<SnapGeometry>(EMPTY_SNAP_GEOMETRY)
   const setCadSnapElev = useCallback((g: SnapGeometry) => { cadSnapElevRef.current = g }, [])
   const cadSnapNotes = useMemo(() => mode !== 'cad' ? EMPTY_SNAP_GEOMETRY : planSnapGeometry({

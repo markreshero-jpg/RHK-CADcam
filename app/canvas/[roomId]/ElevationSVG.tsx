@@ -527,6 +527,14 @@ export default function ElevationSVG({
       }
       rp.case_parts.filter(p => splitBaseKey(p.part_key) !== 'back').forEach(p => part(caseElevRect(p), 'cabinets'))
       rp.toekick_parts.forEach(p => part(tkElevRect(p), 'cabinets'))
+      // Added parts (fillers, panels, kick extras) the layer set draws; turned = silhouette.
+      for (const p of rp.custom_parts ?? []) {
+        if (!p.show_in_room || !layers.show(customPartItem(p))) continue
+        const { ex, ey } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
+        const turned = customTurnedOutline(p, 'xy')
+        if (turned) addOutline(g, turned.map(([a, b]) => ({ x: rx + a, y: floorY - b - roomH })), 'cabinets', true)
+        else part({ ex: Number(p.x), ey: Number(p.y) + ey, ew: ex, eh: ey }, 'cabinets')
+      }
       rp.internal_parts.forEach(p => part(shelfElevRect(p), 'cabinets'))
       rp.drawer_stacks.forEach(ds => ds.box_parts.forEach(p => part(drawerBoxPartElevRect(p), 'cabinets')))
       rp.face_zones.forEach(fz => part(zoneElevRect(fz), 'fronts'))
