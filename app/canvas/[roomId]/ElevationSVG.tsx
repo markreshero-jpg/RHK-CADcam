@@ -17,7 +17,7 @@ import { casePartItem, kickPartItem, internalPartItem, faceZoneItem, drawerBoxPa
 import { customPartItem, CUSTOM_PART_ITEMS } from '@/src/lib/displayLayers/customPartKinds'
 import { roundMm } from '@/src/lib/format'
 import { DimLabel, dimLabelFits, dimLabelSides, type DimSide } from './dimLabel'
-import { customExtents } from '@/src/lib/customPartBox'
+import { customExtents, customTurnedOutline } from '@/src/lib/customPartBox'
 import { wheelZoomFactor } from '@/src/lib/wheelZoom'
 import { getPalette, paletteToPartColors } from '@/src/lib/partPalette'
 import type { ResolvedCabinet, ResolvedCasePart, ResolvedToekickPart, ResolvedFaceZone, ResolvedInternalPart, ResolvedDrawerStack, ResolvedDrawerBoxPart, ResolvedDrawerSlide } from '@/src/lib/resolver/types'
@@ -1954,8 +1954,14 @@ export default function ElevationSVG({
                         const { ex, ey } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
                         if (ex <= 0 || ey <= 0) return null
                         const { x, y, w, h } = toSVG(p.x, p.y + ey, ex, ey)
+                        // A turned part draws as its turned silhouette.
+                        const turned = customTurnedOutline(p, 'xy')
+                        const CustomEl = turned ? 'polygon' : 'rect'
+                        const geom = turned
+                          ? { points: turned.map(([a, b]) => { const q = toSVGPt(a, b); return `${q.x},${q.y}` }).join(' ') }
+                          : { x, y, width: w, height: h }
                         return (
-                          <rect key={`cust-${i}`} x={x} y={y} width={w} height={h}
+                          <CustomEl key={`cust-${i}`} {...geom}
                             fill={isLineDrawing ? 'none' : layers.color(cpi, '#a78bfa')}
                             fillOpacity={isLineDrawing ? 0 : 0.4}
                             stroke={isLineDrawing ? layers.color(cpi, '#a78bfa') : (isSel ? '#e2e8f0' : layers.color(cpi, '#7c3aed'))}
@@ -1985,6 +1991,7 @@ export default function ElevationSVG({
                       {/* Ghost grain on grained added parts seen face-on. */}
                       {(rp.custom_parts ?? []).map((p, i) => {
                         if (!p.show_in_room || !grainOn(p.material_id) || !layers.show(customPartItem(p))) return null
+                        if (p.ax || p.ay || p.az) return null   // turned: no face-on grain
                         const { ex, ey } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
                         if (ex < 30 || ey < 30) return null
                         const { x, y, w, h } = toSVG(p.x, p.y + ey, ex, ey)

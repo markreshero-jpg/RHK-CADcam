@@ -249,12 +249,21 @@ function CustomPosRow({ part, setCustomParts }: {
   const [x, setX] = useState(part.x)
   const [y, setY] = useState(part.y)
   const [z, setZ] = useState(part.z)
+  const [ax, setAx] = useState(part.ax ?? 0)
+  const [ay, setAy] = useState(part.ay ?? 0)
+  const [az, setAz] = useState(part.az ?? 0)
 
   useEffect(() => { setX(part.x); setY(part.y); setZ(part.z) }, [part.x, part.y, part.z])
+  useEffect(() => { setAx(part.ax ?? 0); setAy(part.ay ?? 0); setAz(part.az ?? 0) }, [part.ax, part.ay, part.az])
 
   function save(nx: number, ny: number, nz: number) {
     setCustomParts(prev => prev.map(p => p.id === part.id ? { ...p, x: nx, y: ny, z: nz } : p))
     dbUpdateCustomPart(part.id, { x: nx, y: ny, z: nz }).catch(console.error)
+  }
+  // Turn about the part's min corner, like a resolved part's rotation override.
+  function saveRot(nax: number, nay: number, naz: number) {
+    setCustomParts(prev => prev.map(p => p.id === part.id ? { ...p, ax: nax, ay: nay, az: naz } : p))
+    dbUpdateCustomPart(part.id, { ax: nax, ay: nay, az: naz }).catch(console.error)
   }
 
   const inputCls = 'w-16 bg-gray-800 border border-gray-700 rounded px-1.5 py-1 text-xs font-mono text-right text-white focus:outline-none focus:border-blue-500'
@@ -266,12 +275,10 @@ function CustomPosRow({ part, setCustomParts }: {
     return (
       <div className="flex items-center gap-1">
         <span className="text-[10px] text-gray-600 w-5">{label}</span>
-        <input type="number" value={value} step="1"
-          onChange={e => onChange(parseFloat(e.target.value) || 0)}
-          onBlur={e => { const v = parseFloat(e.target.value) || 0; onChange(v); onSave(v) }}
-          onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }}
-          onFocus={e => e.target.select()}
-          className={inputCls} />
+        {/* CalcInput keeps its own draft: this Field is re-made each render, so a
+            controlled input here lost focus after the first key. */}
+        <CalcInput value={value} decimals={1} className={inputCls}
+          onCommit={v => { onChange(v); onSave(v) }} />
         <span className="text-[10px] text-gray-600">{unit}</span>
       </div>
     )
@@ -293,6 +300,11 @@ function CustomPosRow({ part, setCustomParts }: {
           <Field label="X" value={x} onChange={setX} onSave={v => save(v, y, z)} unit="mm" />
           <Field label="Y" value={y} onChange={setY} onSave={v => save(x, v, z)} unit="mm" />
           <Field label="Z" value={z} onChange={setZ} onSave={v => save(x, y, v)} unit="mm" />
+          <div className="border-t border-gray-800/60 pt-1" />
+          <div className="text-[9px] uppercase tracking-wider text-gray-600">Rotation</div>
+          <Field label="AX" value={ax} onChange={setAx} onSave={v => saveRot(v, ay, az)} unit="°" />
+          <Field label="AY" value={ay} onChange={setAy} onSave={v => saveRot(ax, v, az)} unit="°" />
+          <Field label="AZ" value={az} onChange={setAz} onSave={v => saveRot(ax, ay, v)} unit="°" />
         </div>
       </td>
       <td />

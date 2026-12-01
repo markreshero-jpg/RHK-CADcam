@@ -85,12 +85,17 @@ function PartPosOverridePanel({ part, cabinetId, customParts, partOverrides, onO
   const [ox, setOx] = useState(isCustom ? (cp?.x ?? 0) : (baseOv?.ox ?? 0))
   const [oy, setOy] = useState(isCustom ? (cp?.y ?? 0) : (baseOv?.oy ?? 0))
   const [oz, setOz] = useState(isCustom ? (cp?.z ?? 0) : (baseOv?.oz ?? 0))
-  const [oax, setOax] = useState(baseOv?.oax ?? 0)
-  const [oay, setOay] = useState(baseOv?.oay ?? 0)
-  const [oaz, setOaz] = useState(baseOv?.oaz ?? 0)
+  // Turn: an added part keeps its own (ax / ay / az on the row), a resolved part
+  // its oax / oay / oaz override. Both turn about the part's min corner.
+  const [oax, setOax] = useState(isCustom ? (cp?.ax ?? 0) : (baseOv?.oax ?? 0))
+  const [oay, setOay] = useState(isCustom ? (cp?.ay ?? 0) : (baseOv?.oay ?? 0))
+  const [oaz, setOaz] = useState(isCustom ? (cp?.az ?? 0) : (baseOv?.oaz ?? 0))
 
   useEffect(() => {
-    if (isCustom && cp) { setOx(cp.x); setOy(cp.y); setOz(cp.z) }
+    if (isCustom && cp) {
+      setOx(cp.x); setOy(cp.y); setOz(cp.z)
+      setOax(cp.ax ?? 0); setOay(cp.ay ?? 0); setOaz(cp.az ?? 0)
+    }
     else {
       const o = partOverrides[part.id]
       setOx(o?.ox ?? 0); setOy(o?.oy ?? 0); setOz(o?.oz ?? 0)
@@ -100,8 +105,9 @@ function PartPosOverridePanel({ part, cabinetId, customParts, partOverrides, onO
 
   function save(nx: number, ny: number, nz: number, nax = oax, nay = oay, naz = oaz) {
     if (isCustom && customPartId) {
-      setCustomParts(prev => prev.map(p => p.id === customPartId ? { ...p, x: nx, y: ny, z: nz } : p))
-      dbUpdateCustomPart(customPartId, { x: nx, y: ny, z: nz }).catch(console.error)
+      const patch = { x: nx, y: ny, z: nz, ax: nax, ay: nay, az: naz }
+      setCustomParts(prev => prev.map(p => p.id === customPartId ? { ...p, ...patch } : p))
+      dbUpdateCustomPart(customPartId, patch).catch(console.error)
     } else {
       const ov = { ox: nx, oy: ny, oz: nz, oax: nax, oay: nay, oaz: naz }
       const updated = { ...partOverrides, [part.id]: ov }
@@ -148,8 +154,7 @@ function PartPosOverridePanel({ part, cabinetId, customParts, partOverrides, onO
             onCommit={v => { setOz(v); save(ox, oy, v) }} />
           <span className="text-[10px] text-gray-600 shrink-0">mm</span>
         </div>
-        {!isCustom && (
-          <>
+        <>
             <div className="border-t border-gray-800 pt-1.5" />
             <div className="flex items-center gap-2">
               <span className="text-xs text-gray-500 w-4 shrink-0">AX</span>
@@ -169,8 +174,7 @@ function PartPosOverridePanel({ part, cabinetId, customParts, partOverrides, onO
                 onCommit={v => { setOaz(v); save(ox, oy, oz, oax, oay, v) }} />
               <span className="text-[10px] text-gray-600 shrink-0">°</span>
             </div>
-          </>
-        )}
+        </>
       </div>
     </div>
   )

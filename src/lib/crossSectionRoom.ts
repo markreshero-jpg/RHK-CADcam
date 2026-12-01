@@ -47,7 +47,8 @@ export function cabinetSectionSolids(cab: CabinetInstance, wall: Wall, rc: RoomR
     if (!p.visible || !p.show_in_room || !(Number(p.dz) > 0)) continue
     const orient = (p.orientation ?? 'flat') as CustomOrient
     const { ex, ey, ez } = customExtents(orient, Number(p.dx), Number(p.dy), Number(p.dz))
-    const pr = partPrism({ x: p.x, y: p.y, z: p.z, w: ex, h: ey, d: ez }, customPanelKind(orient))
+    const pr = partPrism({ x: p.x, y: p.y, z: p.z, w: ex, h: ey, d: ez }, customPanelKind(orient), null,
+      [Number(p.ax) || 0, Number(p.ay) || 0, Number(p.az) || 0])
     out.push({ id: `${cab.id}:custom_${p.id}`, cabId: cab.id, item: customPartItem(p), role: 'custom', faces: faces(prismFaces(pr)) })
   }
   return out

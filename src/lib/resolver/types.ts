@@ -1587,6 +1587,8 @@ export interface ResolvedCustomPart {
   material_id:  string | null
   dx: number; dy: number; dz: number
   x: number;  y: number;  z: number
+  // Turn in degrees about the min corner (x, y, z) — customPartBox.customRotOv.
+  ax?: number | null; ay?: number | null; az?: number | null
   edge_top: boolean; edge_bottom: boolean; edge_left: boolean; edge_right: boolean
   visible:       boolean
   show_in_room:  boolean

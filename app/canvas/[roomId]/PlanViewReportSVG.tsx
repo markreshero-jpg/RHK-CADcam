@@ -40,7 +40,7 @@ import { isShapedPanelKey } from '@/src/lib/cabinetShape/partKeys'
 import { PRINT_INK, pen, atLeastMin } from '@/src/lib/shopDrawings/pens'
 import { dbBox, slideBox } from '@/src/lib/drawerHardwareBoxes'
 import { binOutlines } from '@/src/lib/binGeometry'
-import { customExtents } from '@/src/lib/customPartBox'
+import { customExtents, customTurnedOutline } from '@/src/lib/customPartBox'
 import { returnWallThickness } from '@/src/lib/wallJoints'
 import { shapedFrontMarks, sweepFlag, drawerLineOffset, benchReach, bifoldPlanMarks, type LocalPt } from '@/src/lib/cabinetShape/planSwings'
 import { roundMm } from '@/src/lib/format'
@@ -461,7 +461,9 @@ export default function PlanViewReportSVG({
               const { ex, ez } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
               if (ex <= 0 || ez <= 0) return null
               const pp = lp(it)
-              return <polygon key={`cu-${i}`} points={boxPoly({ x: p.x, z: p.z, w: ex, d: ez })} opacity={pp.opacity}
+              // A turned part draws as its turned silhouette.
+              const turned = customTurnedOutline(p, 'xz')
+              return <polygon key={`cu-${i}`} points={turned ? turned.map(([a, b]) => at(a, b)).join(' ') : boxPoly({ x: p.x, z: p.z, w: ex, d: ez })} opacity={pp.opacity}
                 fill="#d4d4d4" fillOpacity={pp.fillOpacity} stroke={INK}
                 strokeWidth={lw(it, pen('front', P))} strokeDasharray={pp.strokeDasharray} />
             })}

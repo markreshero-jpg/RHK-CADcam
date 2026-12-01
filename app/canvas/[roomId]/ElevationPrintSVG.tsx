@@ -32,7 +32,7 @@ import type { LayerView } from '@/src/lib/displayLayers/resolve'
 import { casePartItem, drawerBoxPartItem, faceZoneItem, internalPartItem, kickPartItem } from '@/src/lib/displayLayers/registry'
 import { customPartItem } from '@/src/lib/displayLayers/customPartKinds'
 import { elevationShowsCabinet } from '@/src/lib/displayLayers/cabinetShown'
-import { customExtents } from '@/src/lib/customPartBox'
+import { customExtents, customTurnedOutline } from '@/src/lib/customPartBox'
 import { handleShapes } from '@/src/lib/handleGeometry'
 import { HandleElevSVG, HandleHolesSVG, SharknoseLinesSVG } from './HandleSVG'
 import { tkBoxAABB, caseBoxAABB, internalSeamPartKey } from '@/src/lib/jointDrilling'
@@ -447,6 +447,11 @@ export default function ElevationPrintSVG({
               if (ex <= 0 || ey <= 0) return null
               const { x, y, w, h } = toSVG(p.x, p.y + ey, ex, ey)
               const pp = lp(it)
+              // A turned part draws as its turned silhouette.
+              const turned = customTurnedOutline(p, 'xy')
+              if (turned) return <polygon key={`cu-${i}`} points={turned.map(([a, b]) => { const q = toSVG(a, b, 0, 0); return `${q.x},${q.y}` }).join(' ')}
+                fill={faceFill} fillOpacity={pp.fillOpacity}
+                stroke={INK} opacity={pp.opacity} strokeWidth={lw(it, partSW)} strokeDasharray={pp.strokeDasharray} />
               return <rect key={`cu-${i}`} x={x} y={y} width={w} height={h} fill={faceFill} fillOpacity={pp.fillOpacity}
                 stroke={INK} opacity={pp.opacity} strokeWidth={lw(it, partSW)} strokeDasharray={pp.strokeDasharray} />
             })}
@@ -454,6 +459,7 @@ export default function ElevationPrintSVG({
             {/* Ghost grain on grained added parts seen face-on. */}
             {(rp.custom_parts ?? []).map((p, i) => {
               if (!p.show_in_room || !grainOn(p.material_id) || !layers.show(customPartItem(p))) return null
+              if (p.ax || p.ay || p.az) return null   // turned: no face-on grain
               const { ex, ey } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
               if (ex < 30 || ey < 30) return null
               const { x, y, w, h } = toSVG(p.x, p.y + ey, ex, ey)

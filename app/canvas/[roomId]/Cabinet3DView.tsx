@@ -14,7 +14,7 @@ import { frontInserts } from '@/src/lib/frontInserts'
 import { useTutorial } from '@/src/lib/tutorial/store'
 import type { CabinetInstance } from '@/src/lib/types'
 import { dbUpdateCustomPart, dbSavePartPosOverride, type CabinetCustomPart, type PartPosOverrides, type ShapeOverrides } from './canvasDB'
-import { customExtents, customFieldForExtent, customPanelKind, customGrainExt, type CustomOrient } from '@/src/lib/customPartBox'
+import { customExtents, customFieldForExtent, customPanelKind, customGrainExt, customRotOv, type CustomOrient } from '@/src/lib/customPartBox'
 import type {
   ResolvedCabinet, ResolvedCasePart, ResolvedToekickPart,
   ResolvedInternalPart, ResolvedFaceZone,
@@ -1266,6 +1266,14 @@ function getRotOv(id: string, overrides: PartPosOverrides | undefined): [number,
   return [(ov.oax ?? 0) * D, (ov.oay ?? 0) * D, (ov.oaz ?? 0) * D]
 }
 
+// An added part's own turn (cabinet_custom_parts.ax / ay / az), about its min corner.
+function customRot(p: { ax?: number | null; ay?: number | null; az?: number | null }): [number, number, number] | undefined {
+  const o = customRotOv(p)
+  if (!o) return undefined
+  const D = Math.PI / 180
+  return [o.oax * D, o.oay * D, o.oaz * D]
+}
+
 // A front zone on a shaped cabinet's facet (z_cabinet_shape Phase 3) carries
 // AY about its min corner. Turning the whole rendered zone — door swing,
 // hinges, profile, drawer — about that corner keeps every child in the zone's
@@ -1372,7 +1380,7 @@ function explodeItems(nodes: React.ReactNode, prefix = ''): { key: string; node:
 // layer item; omitted (cabinet editor) = show everything.
 export type SceneCustomPart = Pick<CabinetCustomPart,
   'id' | 'name' | 'material_id' | 'dx' | 'dy' | 'dz' | 'x' | 'y' | 'z' |
-  'edge_top' | 'edge_bottom' | 'edge_left' | 'edge_right' | 'visible' | 'orientation' | 'grain_across'> &
+  'edge_top' | 'edge_bottom' | 'edge_left' | 'edge_right' | 'visible' | 'orientation' | 'grain_across' | 'ax' | 'ay' | 'az'> &
   { part_library_id?: string | null; library_key?: string | null }
 
 export function CabinetScene({
@@ -2054,6 +2062,7 @@ export function CabinetScene({
             dragRef={dragRef}
             ebSpec={ebFor(p.material_id ?? '')}
             wire={wire}
+            rotation={customRot(p)}
             shape={shapes3D.get(`custom_${p.id}`)}
             subtractions={pocketsByPart.get(`custom_${p.id}`)}
           /></PartAlpha>

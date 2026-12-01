@@ -10,6 +10,8 @@
 // (2026-08-16: dy/dx semantics swapped for side/front to match the CV
 // convention — DB rows migrated in the same change.)
 
+import { rotEulerXYZ } from './jointDrilling'
+
 export type CustomOrient = 'flat' | 'side' | 'front'
 
 // Cabinet-space extents (ex = X/across, ey = Y/up, ez = Z/depth) for a part.
@@ -40,6 +42,57 @@ export function customGrainExt(orient: CustomOrient, grainAcross: boolean): { gr
 
 export function customPanelKind(orient: CustomOrient): 'horizontal' | 'side' | 'face' {
   return orient === 'side' ? 'side' : orient === 'front' ? 'face' : 'horizontal'
+}
+
+// ── Turn (rotation) ───────────────────────────────────────────────────────────
+// An added part can be turned like a resolved part's oax / oay / oaz override:
+// degrees, XYZ Euler, about its min corner (x, y, z). Stored on the part row
+// (cabinet_custom_parts.ax / ay / az).
+export type CustomTurn = { ax?: number | null; ay?: number | null; az?: number | null }
+
+/** The part's turn as a rotation-only part_pos_overrides entry (what the shared
+ *  rotated-part helpers take), or undefined when it isn't turned. */
+export function customRotOv(p: CustomTurn): { ox: 0; oy: 0; oz: 0; oax: number; oay: number; oaz: number } | undefined {
+  const oax = Number(p.ax) || 0, oay = Number(p.ay) || 0, oaz = Number(p.az) || 0
+  return oax || oay || oaz ? { ox: 0, oy: 0, oz: 0, oax, oay, oaz } : undefined
+}
+
+function hull2(points: [number, number][]): [number, number][] {
+  const pts = points.slice().sort((p, q) => p[0] - q[0] || p[1] - q[1])
+  if (pts.length < 3) return pts
+  const cross = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+  const lower: [number, number][] = []
+  for (const p of pts) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop()
+    lower.push(p)
+  }
+  const upper: [number, number][] = []
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i]
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop()
+    upper.push(p)
+  }
+  lower.pop(); upper.pop()
+  return lower.concat(upper)
+}
+
+/** Silhouette of a TURNED added part on a cabinet plane — 'xy' elevation, 'xz'
+ *  plan, 'zy' side — as cabinet-frame points in that plane's two axes. Null when
+ *  the part isn't turned (draw its plain rect). */
+export function customTurnedOutline(
+  p: CustomTurn & { orientation?: CustomOrient | null; dx: number; dy: number; dz: number; x: number; y: number; z: number },
+  plane: 'xy' | 'xz' | 'zy',
+): [number, number][] | null {
+  const ov = customRotOv(p)
+  if (!ov) return null
+  const { ex, ey, ez } = customExtents(p.orientation ?? 'flat', Number(p.dx), Number(p.dy), Number(p.dz))
+  const pts: [number, number][] = []
+  for (const sx of [0, 1]) for (const sy of [0, 1]) for (const sz of [0, 1]) {
+    const [rx, ry, rz] = rotEulerXYZ(ov.oax, ov.oay, ov.oaz, sx * ex, sy * ey, sz * ez)
+    const X = Number(p.x) + rx, Y = Number(p.y) + ry, Z = Number(p.z) + rz
+    pts.push(plane === 'xy' ? [X, Y] : plane === 'xz' ? [X, Z] : [Z, Y])
+  }
+  return hull2(pts)
 }
 
 export const CUSTOM_ORIENT_LABELS: Record<CustomOrient, string> = {

@@ -573,6 +573,7 @@ export async function dbInsertCustomPartsSnapshot(cabinetId: string, snapshot: R
     name: (p.name as string | null) ?? null,
     dx: (p.dx as number) ?? 0, dy: (p.dy as number) ?? 0, dz: (p.dz as number) ?? 18,
     x: (p.x as number) ?? 0, y: (p.y as number) ?? 0, z: (p.z as number) ?? 0,
+    ax: (p.ax as number) ?? 0, ay: (p.ay as number) ?? 0, az: (p.az as number) ?? 0,
     expressions: p.expressions ?? {},
     // Carry only the explicit override; material_id is left null so the resolver
     // re-derives the effective material (override ?? role) for THIS job's schedule.
@@ -755,7 +756,7 @@ export async function saveCabinetToLibrary(
 
   // Snapshot the instance's custom parts so the definition carries them.
   const { data: cpRows } = await supabase.from('cabinet_custom_parts')
-    .select('id,part_library_id,name,dx,dy,dz,x,y,z,expressions,material_override_id,edge_top,edge_bottom,edge_left,edge_right,visible,show_in_room,hide_views,orientation,no_cnc,grain_across,sort_order,part_cutouts')
+    .select('id,part_library_id,name,dx,dy,dz,x,y,z,ax,ay,az,expressions,material_override_id,edge_top,edge_bottom,edge_left,edge_right,visible,show_in_room,hide_views,orientation,no_cnc,grain_across,sort_order,part_cutouts')
     .eq('cabinet_instance_id', cabinetInstanceId).order('sort_order')
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const cps = (cpRows ?? []).map(({ id, ...rest }) => rest)
@@ -1296,6 +1297,11 @@ export interface CabinetCustomPart {
   x:                   number
   y:                   number
   z:                   number
+  // Turn in degrees (XYZ Euler) about the part's min corner (x, y, z) — same as a
+  // resolved part's oax / oay / oaz override (src/lib/customPartBox.ts customRotOv).
+  ax?:                 number
+  ay?:                 number
+  az?:                 number
   material_id:         string | null   // resolved cache (override ?? role material); written by the resolver
   material_override_id: string | null  // explicit user pick; wins over the role default
   edge_top:            boolean

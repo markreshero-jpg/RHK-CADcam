@@ -12,7 +12,7 @@ import { lineRect, offsetFromLine } from '@/src/lib/benchtopJoinTops'
 import type { BtTapeContext } from './useBenchtopCatalog'
 import type { ResolvedCabinet, HardwareTurn } from '@/src/lib/resolver/types'
 import { turnPoint } from '@/src/lib/resolver/hardwareTurn'
-import { customExtents } from '@/src/lib/customPartBox'
+import { customExtents, customTurnedOutline } from '@/src/lib/customPartBox'
 import {
   Pt, MIN_WALL_LEN, SNAP_PX,
   toRad, toDeg, dist,
@@ -1431,7 +1431,11 @@ export default function CanvasSVG({
                 const { ex, ez } = customExtents(p.orientation, Number(p.dx), Number(p.dy), Number(p.dz))
                 if (ex <= 0 || ez <= 0) return null
                 const c = (lx: number, lz: number) => { const q = toPlanC(lx, lz); return `${q.x},${q.y}` }
-                const poly = `${c(p.x, p.z)} ${c(p.x + ex, p.z)} ${c(p.x + ex, p.z + ez)} ${c(p.x, p.z + ez)}`
+                // A turned part draws as its turned silhouette.
+                const turned = customTurnedOutline(p, 'xz')
+                const poly = turned
+                  ? turned.map(([a, b]) => c(a, b)).join(' ')
+                  : `${c(p.x, p.z)} ${c(p.x + ex, p.z)} ${c(p.x + ex, p.z + ez)} ${c(p.x, p.z + ez)}`
                 return (
                   <polygon key={`cust-${i}`} points={poly} data-part={cpi}
                     fill={layers.color(cpi, '#a78bfa')} fillOpacity={0.35}

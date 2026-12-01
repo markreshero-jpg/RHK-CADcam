@@ -2381,6 +2381,21 @@ export const LESSONS: TutorialLesson[] = [
       body: 'Layers → Kicks shows the kick in plan; the KICK n\'s Parts list the pieces with their mitres. If you move or resize a cabinet in the run afterwards, right-click → Separate kicks, then Join kicks again, so the kick follows the new layout.',
       canvas: true, done: c => c.inCanvas },
   ]},
+
+  // Appended 2026-12-02 (added parts turn: AX / AY / AZ on the part, like a resolved part).
+  { id: 'turn_added_part', level: 'intermediate', topic: 'cabinets', title: 'Turn an added part',
+    blurb: 'Tilt or turn a part you added to a cabinet, the same way you turn a shelf or any other cabinet part.',
+    keywords: 'rotate rotation turn tilt angle added part custom part ax ay az sloped shelf raked panel position', steps: [
+    { id: 'pick', title: 'Pick the added part',
+      body: 'Double-click the cabinet and click the part you added (right-click empty space → Add part here if you need one). The Position box shows its X / Y / Z, and under them AX / AY / AZ.',
+      canvas: true, done: c => c.cabEditorOpen },
+    { id: 'turn', title: 'Type the angle',
+      body: 'Type degrees into AX, AY or AZ. AX tips it front to back (a sloped shelf), AY swings it round in plan, AZ leans it left to right. The part turns about its back bottom left corner, so that corner stays where X / Y / Z put it. Type 0 to put it back square.',
+      canvas: true, done: c => c.cabEditorOpen },
+    { id: 'check', title: 'Check it in the views',
+      body: 'The turn shows in 3D, Top, Elevation and Side, and on the room plan, elevations and prints. The part itself is cut the same size: only where it sits changes. The same three boxes are on the Overrides tab and in the Part Editor.',
+      canvas: true, done: c => c.cabEditorOpen },
+  ]},
 ]
 
 export const stepKey = (lesson: TutorialLesson, step: TutorialStep) => `${lesson.id}/${step.id}`

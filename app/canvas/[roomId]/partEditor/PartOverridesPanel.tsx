@@ -174,15 +174,15 @@ export default function PartOverridesPanel({
       <span className="text-[10px] text-gray-600">{unit}</span>
     </div>
   )
-  const cpField = (label: string, k: 'x' | 'y' | 'z') => (
+  const cpField = (label: string, k: 'x' | 'y' | 'z' | 'ax' | 'ay' | 'az') => (
     <div className="flex items-center gap-1 mb-1">
       <span className="text-[10px] text-gray-600 w-5">{label}</span>
-      <CalcInput value={cp![k]} decimals={1} className={inputCls}
+      <CalcInput value={cp![k] ?? 0} decimals={1} className={inputCls}
         onCommit={v => {
           setCustomParts?.(prev => prev.map(p => (p.id === cp!.id ? { ...p, [k]: v } : p)))
           dbUpdateCustomPart(cp!.id, { [k]: v }).catch(console.error)
         }} />
-      <span className="text-[10px] text-gray-600">mm</span>
+      <span className="text-[10px] text-gray-600">{k.length === 2 ? '°' : 'mm'}</span>
     </div>
   )
   const btn = 'text-[11px] px-2 py-1 rounded border border-gray-700 text-gray-300 hover:bg-gray-700 transition-colors'
@@ -206,6 +206,11 @@ export default function PartOverridesPanel({
               {cpField('X', 'x')}
               {cpField('Y', 'y')}
               {cpField('Z', 'z')}
+              <div className="border-t border-gray-800/60 my-2" />
+              {head('Rotation')}
+              {cpField('AX', 'ax')}
+              {cpField('AY', 'ay')}
+              {cpField('AZ', 'az')}
               <p className="text-[10px] text-gray-600 mt-2">
                 Custom part — dims live on the part itself (3D inspector); a shape save sets them to the drawn bounding box.
               </p>

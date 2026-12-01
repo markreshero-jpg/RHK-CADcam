@@ -9,7 +9,7 @@ import type { CabinetInstance } from '@/src/lib/types'
 import type { ResolvedCabinet, ResolvedCasePart, ResolvedToekickPart, ResolvedInternalPart, ResolvedFaceZone, ResolvedDrawerBoxPart, ResolvedDrawerSlide, ResolvedDrawerStack } from '@/src/lib/resolver/types'
 import type { PartMeta } from '@/src/components/three/PartViewer'
 import type { CabinetCustomPart, PartLabels, PartComments } from './canvasDB'
-import { customExtents, customPanelKind } from '@/src/lib/customPartBox'
+import { customExtents, customPanelKind, customRotOv } from '@/src/lib/customPartBox'
 import { wheelZoomFactor } from '@/src/lib/wheelZoom'
 import type { PartPosOverrides, ShapeOverrides } from './canvasDB'
 import { buildPartSolids, prismOutline, type View2D } from '@/src/lib/partSolids'
@@ -818,12 +818,13 @@ export function ResolvedElevation({ cab, rp, wireMode, showInternals, showDrilli
         const r = toSVG(p.x, p.y + e.ey, e.ex, e.ey)
         const ec = p.material_id ? ebColor(ebByMatId, p.material_id) : null
         return <g key={`cust${i}`}>
-          <rect x={r.x} y={r.y} width={Math.max(r.w, 1)} height={Math.max(r.h, 1)}
+          <PartShape x={r.x} y={r.y} w={Math.max(r.w, 1)} h={Math.max(r.h, 1)}
+            box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} ov={customRotOv(p)} project={proj}
             fill={wireMode ? 'transparent' : '#2d1a4a'}
-            stroke={stroke(meta.id, '#a78bfa')} strokeWidth={sw(meta.id, 1.5)} vectorEffect="non-scaling-stroke"
+            stroke={stroke(meta.id, '#a78bfa')} strokeWidth={sw(meta.id, 1.5)}
             strokeDasharray={sel(meta.id) ? undefined : '5 3'}
-            data-part-id={meta.id} style={cp} />
-          {ec && !trueD(meta.id) && <EdgeTapeSVG box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} edge={meta.edge} kind={meta.panelKind} eb={ec} viewAxis="z" wire={wireMode} project={proj} />}
+            dataPartId={meta.id} style={cp} />
+          {ec && !trueD(meta.id) && <EdgeTapeSVG box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} edge={meta.edge} kind={meta.panelKind} eb={ec} viewAxis="z" wire={wireMode} project={proj} ov={customRotOv(p)} />}
         </g>
       })}
       <DrillOverlay drills={drills}
@@ -1116,12 +1117,13 @@ export function ResolvedTop({ cab, rp, wireMode, showInternals, showDrilling, me
         const s = toSVG(p.x, p.z, e.ex, e.ez)
         const ec = p.material_id ? ebColor(ebByMatId, p.material_id) : null
         return <g key={`cust${i}`}>
-          <rect x={s.x} y={s.y} width={Math.max(s.w, 1)} height={Math.max(s.h, 1)}
+          <PartShape x={s.x} y={s.y} w={Math.max(s.w, 1)} h={Math.max(s.h, 1)}
+            box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} ov={customRotOv(p)} project={proj}
             fill={wireMode ? 'transparent' : '#2d1a4a'}
-            stroke={stroke(meta.id, '#a78bfa')} strokeWidth={sw(meta.id, 1.5)} vectorEffect="non-scaling-stroke"
+            stroke={stroke(meta.id, '#a78bfa')} strokeWidth={sw(meta.id, 1.5)}
             strokeDasharray={sel(meta.id) ? undefined : '5 3'}
-            data-part-id={meta.id} style={cp} />
-          {ec && !trueD(meta.id) && <EdgeTapeSVG box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} edge={meta.edge} kind={meta.panelKind} eb={ec} viewAxis="y" wire={wireMode} project={proj} />}
+            dataPartId={meta.id} style={cp} />
+          {ec && !trueD(meta.id) && <EdgeTapeSVG box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} edge={meta.edge} kind={meta.panelKind} eb={ec} viewAxis="y" wire={wireMode} project={proj} ov={customRotOv(p)} />}
         </g>
       })}
       <DrillOverlay drills={drills}
@@ -1409,12 +1411,13 @@ export function ResolvedSide({ cab, rp, wireMode, showInternals, showDrilling, m
         const s = toSVG(p.z, p.y + e.ey, e.ez, e.ey)
         const ec = p.material_id ? ebColor(ebByMatId, p.material_id) : null
         return <g key={`cust${i}`}>
-          <rect x={s.x} y={s.y} width={Math.max(s.w, 1)} height={Math.max(s.h, 1)}
+          <PartShape x={s.x} y={s.y} w={Math.max(s.w, 1)} h={Math.max(s.h, 1)}
+            box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} ov={customRotOv(p)} project={proj}
             fill={wireMode ? 'transparent' : '#2d1a4a'}
-            stroke={stroke(meta.id, '#a78bfa')} strokeWidth={sw(meta.id, 1.5)} vectorEffect="non-scaling-stroke"
+            stroke={stroke(meta.id, '#a78bfa')} strokeWidth={sw(meta.id, 1.5)}
             strokeDasharray={sel(meta.id) ? undefined : '5 3'}
-            data-part-id={meta.id} style={cp} />
-          {ec && !trueD(meta.id) && <EdgeTapeSVG box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} edge={meta.edge} kind={meta.panelKind} eb={ec} viewAxis="x" wire={wireMode} project={proj} />}
+            dataPartId={meta.id} style={cp} />
+          {ec && !trueD(meta.id) && <EdgeTapeSVG box={{ x: p.x, y: p.y, z: p.z, w: e.ex, h: e.ey, d: e.ez }} edge={meta.edge} kind={meta.panelKind} eb={ec} viewAxis="x" wire={wireMode} project={proj} ov={customRotOv(p)} />}
         </g>
       })}
       <DrillOverlay drills={drills}
