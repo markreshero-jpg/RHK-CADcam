@@ -1,0 +1,980 @@
+[
+  {
+    "id": "14e834f0-e59b-417e-8cd4-4f5f91a6b2cf",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "5e7a8bef-471d-46b1-8bc2-1aed128ccdb8",
+    "cabinet_definition_id": "f3099815-e452-418b-8337-9129b7b12edb",
+    "label": "TC-09",
+    "assembly_class": "tall",
+    "pos_x": -650.0000000000002,
+    "pos_y": 2345,
+    "pos_z": 100,
+    "rotation": 270,
+    "dx": 30,
+    "dy": 1200,
+    "dz": 630,
+    "has_carcass": false,
+    "has_internal": false,
+    "has_face": false,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "wall",
+    "right_neighbour_type": "wall",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "SCRBK": 0
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": null,
+    "schema_version": "0.4",
+    "notes": "30 filler to the stringer bay wall, top 1300",
+    "created_at": "2026-11-03T03:18:50.745683+00:00",
+    "updated_at": "2026-11-03T03:18:50.745683+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": null,
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "3fd1f49a-0e80-46b5-996f-61daac78e40b",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "4c1836c5-364e-4195-8654-e9daaff80978",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "5e7a8bef-471d-46b1-8bc2-1aed128ccdb8",
+    "cabinet_definition_id": "1321fe38-ad63-4ef6-bb62-3462cb14de0c",
+    "label": "BC-11",
+    "assembly_class": "base",
+    "pos_x": -650,
+    "pos_y": 3395,
+    "pos_z": 840,
+    "rotation": 270,
+    "dx": 525,
+    "dy": 460,
+    "dz": 648,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "full_top",
+    "toe_type": "ladder",
+    "left_neighbour_type": "freestanding",
+    "right_neighbour_type": "freestanding",
+    "exposed_interior": true,
+    "rule_overrides": {
+      "SCRBK": 0
+    },
+    "material_overrides": {
+      "exposed": "67ecbeff-98ac-41e1-9b1a-618a5bf6a96b"
+    },
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "open",
+          "row_index": 0
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 25 open bay 840-1300 with a fixed shelf, Timbergrain inside",
+    "created_at": "2026-11-03T03:18:51.688289+00:00",
+    "updated_at": "2026-11-03T03:18:51.688289+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "hsplit",
+        "children": [
+          {
+            "section": {
+              "type": "open",
+              "fittings": []
+            },
+            "separator": "fixed_shelf"
+          },
+          {
+            "section": {
+              "type": "open",
+              "fittings": []
+            }
+          }
+        ]
+      }
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": null,
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "2d1c8c4b-bc69-42dd-ac8f-a61d176e07dc",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "5e7a8bef-471d-46b1-8bc2-1aed128ccdb8",
+    "cabinet_definition_id": null,
+    "label": "KICK 5",
+    "assembly_class": "base",
+    "pos_x": -650,
+    "pos_y": 3425,
+    "pos_z": 0,
+    "rotation": 270,
+    "dx": 1110,
+    "dy": 100,
+    "dz": 630,
+    "has_carcass": false,
+    "has_internal": false,
+    "has_face": false,
+    "has_toekick": true,
+    "construction_method_id": null,
+    "top_type": null,
+    "toe_type": null,
+    "left_neighbour_type": null,
+    "right_neighbour_type": null,
+    "exposed_interior": false,
+    "rule_overrides": {},
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": null,
+    "schema_version": "0.4",
+    "notes": null,
+    "created_at": "2026-11-03T03:27:13.261513+00:00",
+    "updated_at": "2026-11-03T03:27:13.261513+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": null,
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "3fd1f49a-0e80-46b5-996f-61daac78e40b",
+    "is_kick_assembly": true,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "61e4fa18-41f3-4128-99fa-ff1ad4c24892",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "59df77b8-5806-4626-8a0c-8ef2abc3f3ce",
+    "cabinet_definition_id": "3356d06d-6f6c-42ae-b62d-8275b118a30e",
+    "label": "BC-01",
+    "assembly_class": "base",
+    "pos_x": 666,
+    "pos_y": 0,
+    "pos_z": 100,
+    "rotation": 0,
+    "dx": 1000,
+    "dy": 800,
+    "dz": 630,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "end_panel",
+    "right_neighbour_type": "end_panel",
+    "exposed_interior": false,
+    "rule_overrides": {},
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        },
+        {
+          "height": 220,
+          "row_index": 1,
+          "height_locked": true
+        },
+        {
+          "height": 150,
+          "row_index": 2,
+          "height_locked": true
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 1,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 2,
+          "finger_gap": 60,
+          "hinge_side": "left"
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 15 S / M / L drawers under the pocket-door unit (lid / pot divider deleted)",
+    "created_at": "2026-11-03T03:18:29.780813+00:00",
+    "updated_at": "2026-11-03T03:18:29.780813+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "open",
+        "fittings": []
+      },
+      "stack_gap": 3
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "005e17e0-c81d-4dcd-980a-9fffadcb836d",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "276615aa-11c9-47e6-a700-f5babc18c4e5",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "c6531864-e0a3-45a8-a8f3-d5218464da86",
+    "cabinet_definition_id": "3356d06d-6f6c-42ae-b62d-8275b118a30e",
+    "label": "BC-05",
+    "assembly_class": "base",
+    "pos_x": 4132,
+    "pos_y": 2400,
+    "pos_z": 100,
+    "rotation": 180,
+    "dx": 642,
+    "dy": 800,
+    "dz": 630,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "end_panel",
+    "right_neighbour_type": "cabinet",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "SCRL": 16.5,
+      "SCRBK": 0
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        },
+        {
+          "height": 220,
+          "row_index": 1,
+          "height_locked": true
+        },
+        {
+          "height": 150,
+          "row_index": 2,
+          "height_locked": true
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 1,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 2,
+          "finger_gap": 60,
+          "hinge_side": "left"
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 28 S / M / L drawers",
+    "created_at": "2026-11-03T03:18:44.276202+00:00",
+    "updated_at": "2026-11-03T03:18:44.276202+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "open",
+        "fittings": []
+      },
+      "stack_gap": 3
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "6905fece-6eb8-43db-b44d-2a39e74ebd42",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "915883bc-badd-4b9d-8dc1-114d3c344d9a",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "59df77b8-5806-4626-8a0c-8ef2abc3f3ce",
+    "cabinet_definition_id": "3356d06d-6f6c-42ae-b62d-8275b118a30e",
+    "label": "BC-03",
+    "assembly_class": "base",
+    "pos_x": 2657,
+    "pos_y": 0,
+    "pos_z": 100,
+    "rotation": 0,
+    "dx": 973,
+    "dy": 800,
+    "dz": 630,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "cabinet",
+    "right_neighbour_type": "end_panel",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "TOEH": 100
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        },
+        {
+          "height": 220,
+          "row_index": 1,
+          "height_locked": true
+        },
+        {
+          "height": 150,
+          "row_index": 2,
+          "height_locked": true
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 1,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 2,
+          "finger_gap": 60,
+          "hinge_side": "left"
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 8 S / M / L drawers, cooktop over (centred on the joint)",
+    "created_at": "2026-11-03T03:18:33.298952+00:00",
+    "updated_at": "2026-11-03T03:18:33.298952+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "open",
+        "fittings": []
+      },
+      "stack_gap": 3
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "faff1da1-f65f-484e-858b-d45edc6b1a3e",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "e5ef4d94-e6fe-49cc-a9aa-1028301a8fd0",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "5e7a8bef-471d-46b1-8bc2-1aed128ccdb8",
+    "cabinet_definition_id": "f3099815-e452-418b-8337-9129b7b12edb",
+    "label": "TC-08",
+    "assembly_class": "tall",
+    "pos_x": -650,
+    "pos_y": 3425,
+    "pos_z": 100,
+    "rotation": 270,
+    "dx": 30,
+    "dy": 1200,
+    "dz": 630,
+    "has_carcass": false,
+    "has_internal": false,
+    "has_face": false,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "wall",
+    "right_neighbour_type": "wall",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "SCRBK": 0
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": null,
+    "schema_version": "0.4",
+    "notes": "30 filler to the stringer bay wall, top 1300 (raw stringer 1320)",
+    "created_at": "2026-11-03T03:18:48.871071+00:00",
+    "updated_at": "2026-11-03T03:18:48.871071+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": null,
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "3fd1f49a-0e80-46b5-996f-61daac78e40b",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "f4c07395-caaf-422d-bbdc-b9b8bee0be58",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "59df77b8-5806-4626-8a0c-8ef2abc3f3ce",
+    "cabinet_definition_id": "3356d06d-6f6c-42ae-b62d-8275b118a30e",
+    "label": "BC-02",
+    "assembly_class": "base",
+    "pos_x": 1666,
+    "pos_y": 0,
+    "pos_z": 100,
+    "rotation": 0,
+    "dx": 991,
+    "dy": 800,
+    "dz": 630,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "cabinet",
+    "right_neighbour_type": "cabinet",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "TOEH": 100
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        },
+        {
+          "height": 220,
+          "row_index": 1,
+          "height_locked": true
+        },
+        {
+          "height": 150,
+          "row_index": 2,
+          "height_locked": true
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 1,
+          "hinge_side": "left"
+        },
+        {
+          "box_raise": -16,
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 2,
+          "finger_gap": 60,
+          "hinge_side": "left"
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 7 S / M / L drawers, cooktop over (centred on the joint)",
+    "created_at": "2026-11-03T03:18:31.609568+00:00",
+    "updated_at": "2026-11-03T03:18:31.609568+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "open",
+        "fittings": []
+      },
+      "stack_gap": 3
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "faff1da1-f65f-484e-858b-d45edc6b1a3e",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "a07916fd-895e-45ec-920a-9f0b32a07e93",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "5e7a8bef-471d-46b1-8bc2-1aed128ccdb8",
+    "cabinet_definition_id": "1321fe38-ad63-4ef6-bb62-3462cb14de0c",
+    "label": "BC-12",
+    "assembly_class": "base",
+    "pos_x": -650.0000000000001,
+    "pos_y": 2870,
+    "pos_z": 840,
+    "rotation": 270,
+    "dx": 525,
+    "dy": 460,
+    "dz": 630,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "full_top",
+    "toe_type": "ladder",
+    "left_neighbour_type": "cabinet",
+    "right_neighbour_type": "end_panel",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "SCRBK": 0
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {
+      "handle_schedule_id": "9440a3f0-63db-4085-9042-1c728298b49a"
+    },
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "right"
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 25 cupboard 840-1300, door hinged right, 1 adj, PTO",
+    "created_at": "2026-11-03T03:18:52.621654+00:00",
+    "updated_at": "2026-11-03T03:18:52.621654+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "open",
+        "fittings": [
+          {
+            "type": "adj_shelf",
+            "y_locked": false
+          }
+        ]
+      }
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": null,
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  },
+  {
+    "id": "6ccf4a33-fcbc-4d20-a855-c24cdddff077",
+    "room_id": "dd6c9440-6664-4e87-8ea9-4d88b7a9b1b6",
+    "wall_id": "5e7a8bef-471d-46b1-8bc2-1aed128ccdb8",
+    "cabinet_definition_id": "3356d06d-6f6c-42ae-b62d-8275b118a30e",
+    "label": "BC-10",
+    "assembly_class": "base",
+    "pos_x": -650,
+    "pos_y": 3395,
+    "pos_z": 100,
+    "rotation": 270,
+    "dx": 1050,
+    "dy": 740,
+    "dz": 630,
+    "has_carcass": true,
+    "has_internal": true,
+    "has_face": true,
+    "has_toekick": false,
+    "construction_method_id": null,
+    "top_type": "front_rail",
+    "toe_type": "ladder",
+    "left_neighbour_type": "end_panel",
+    "right_neighbour_type": "end_panel",
+    "exposed_interior": false,
+    "rule_overrides": {
+      "SCRBK": 0
+    },
+    "material_overrides": {},
+    "toekick_overrides": {},
+    "drawerbox_overrides": {},
+    "hardware_overrides": {},
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "height": 330,
+          "row_index": 0,
+          "height_locked": true
+        },
+        {
+          "height": 220,
+          "row_index": 1,
+          "height_locked": true
+        },
+        {
+          "row_index": 2,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 1,
+          "hinge_side": "left"
+        },
+        {
+          "col_index": 0,
+          "face_type": "drawer_face",
+          "row_index": 2,
+          "hinge_side": "left"
+        }
+      ]
+    },
+    "schema_version": "0.4",
+    "notes": "# 26 S / M / L drawers, 100-840",
+    "created_at": "2026-11-03T03:18:49.83286+00:00",
+    "updated_at": "2026-11-03T03:18:49.83286+00:00",
+    "carcase_joints": {},
+    "part_pos_overrides": {},
+    "part_labels": {},
+    "part_comments": {},
+    "internal_grid": {
+      "tree": {
+        "type": "open",
+        "fittings": []
+      },
+      "stack_gap": 3
+    },
+    "hidden_parts": [],
+    "no_cnc": false,
+    "kick_run_id": "3fd1f49a-0e80-46b5-996f-61daac78e40b",
+    "is_kick_assembly": false,
+    "part_names": {},
+    "part_expressions": {},
+    "footprint": null,
+    "faces": null,
+    "bulkhead": null,
+    "part_hide_views": {},
+    "part_no_cnc": [],
+    "curved_end": null,
+    "edge_overrides": {},
+    "label_offsets": null,
+    "float_shelf": null,
+    "back_panel": null,
+    "split": null,
+    "item_cad_hidden": [],
+    "grain_match_group_id": null,
+    "vj_layout": null,
+    "part_cutouts": {},
+    "rangehood": null,
+    "bottom_type": null
+  }
+]
