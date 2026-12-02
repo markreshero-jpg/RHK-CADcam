@@ -631,6 +631,7 @@ export default function ElevationPrintSVG({
         {hasLabel && (
           <text x={rx + cab.dx / 2 + (cab.label_offsets?.elev?.x ?? 0)}
             y={cab.label_offsets?.elev ? ry + cab.dy / 2 + cab.label_offsets.elev.y : ry + cab.dy + labelFsL * 0.75}
+            data-label-cab={cab.id} data-cx={rx + cab.dx / 2} data-cy={ry + cab.dy / 2}
             textAnchor="middle" dominantBaseline="middle" opacity={layers.op('cabinet_labels')}
             fontSize={labelFsL} fontWeight="bold" fill={INK} fontFamily="Arial, Helvetica, sans-serif">
             {cab.label ?? '—'}

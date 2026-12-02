@@ -124,6 +124,8 @@ export interface Room {
   annotation_scale?:           number
   /** Shop drawings 3D views saved from the 3D view (z_shop_drawings S8). */
   shop_3d_shots?:              import('./shopDrawings/shots3d').Shot3D[]
+  /** Text moved in the shop drawings preview (z_shop_drawings E2). */
+  print_edits?:                import('./shopDrawings/textEdits').PrintEdits | null
   created_at: string
   updated_at: string
 }

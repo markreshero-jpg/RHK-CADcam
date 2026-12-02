@@ -14,7 +14,7 @@ import { filterHiddenMap, filterRemovedParts } from '@/src/lib/resolver/filterHi
 import PlanViewReport from './PlanViewReport'
 import type { LayerSet } from '@/src/lib/displayLayers/registry'
 import ElevationPrintReport from './ElevationPrintReport'
-import ShopDrawingsReport from './ShopDrawingsReport'
+import ShopDrawingsReport, { type ShopEdit } from './ShopDrawingsReport'
 import Render3DReport from './Render3DReport'
 import type { Bt3DPrint } from './Room3DCapture'
 import type { BtElevInfo } from './BenchtopElevation'
@@ -188,7 +188,7 @@ const PAPER = {
   A1L: { w: 841, h: 594, label: 'A1 Landscape' },
 }
 
-export default function ReportsModal({ initialScope, initialReport, bt3d, btInfoFor, onDeleteShopShot, project, room, walls, cabinets, resolvedParts, benchtops, benchTopZ, fixtures = [], annotations = [], cadLayers = ALL_CAD_LAYERS, materialColours, ebByMatId, layerSets, activeLayerSetId, onClose, splashbacks = [], sbInfoFor }: {
+export default function ReportsModal({ initialScope, initialReport, bt3d, btInfoFor, onDeleteShopShot, shopEdit, project, room, walls, cabinets, resolvedParts, benchtops, benchTopZ, fixtures = [], annotations = [], cadLayers = ALL_CAD_LAYERS, materialColours, ebByMatId, layerSets, activeLayerSetId, onClose, splashbacks = [], sbInfoFor }: {
   /** Splashbacks (z_splashback) of this room — drawn on the plan / elevation / shop drawings. */
   splashbacks?: SplashbackInstance[]
   /** What a splashback is made of, for any room of the job (its tops = that room's benchtops). */
@@ -205,6 +205,8 @@ export default function ReportsModal({ initialScope, initialReport, bt3d, btInfo
   btInfoFor?: (rm: Room) => (bt: BenchtopInstance) => BtElevInfo
   /** Remove a 3D view saved from the 3D view (room.shop_3d_shots). */
   onDeleteShopShot?: (id: string) => void
+  /** Shop drawings preview: drag notes / cabinet numbers / dimension figures (the open room only). */
+  shopEdit?: ShopEdit
   project: Project | null
   room: Room
   walls: Wall[]
@@ -904,6 +906,7 @@ export default function ReportsModal({ initialScope, initialReport, bt3d, btInfo
                   threeDResolved={draw3DResolved}
                   bt3d={drawBt3d}
                   onDeleteSavedShot={deleteShot}
+                  edit={isHere ? shopEdit : undefined}
                   layerSets={layerSets}
                   activeLayerSetId={activeLayerSetId}
                   scale={printScale}

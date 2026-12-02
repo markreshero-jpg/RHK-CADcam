@@ -83,7 +83,7 @@ export default function AnnotationLayer({ annotations, frame, paper, layers, pri
         const opacity = layers ? layers.alpha(item) : 1
         const hidden = edit?.hiddenId === a.id
         return (
-          <g key={a.id}>
+          <g key={a.id} data-annot-id={a.id}>
             {/* Being typed: the editor shows the text, but a leader stays drawn (B2 fix). */}
             <g opacity={opacity < 1 ? opacity : undefined}>{renderOne(a, s, frame, paper, hidden)}</g>
             {edit && !hidden && edit.hittable && (

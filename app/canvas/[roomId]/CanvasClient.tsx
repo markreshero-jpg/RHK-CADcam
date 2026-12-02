@@ -66,7 +66,9 @@ import { useItemCad } from './useItemCad'
 import { useCadFields } from './useCadFields'
 import { withFieldsFilled, annotationsBounds } from '@/src/lib/annotations/blocks'
 import CadContextMenu from './CadContextMenu'
-import { IDENTITY_FRAME, mapPt } from '@/src/lib/annotations/geometry'
+import { IDENTITY_FRAME, mapPt, translateGeom, type TextGeom } from '@/src/lib/annotations/geometry'
+import type { PrintEdits } from '@/src/lib/shopDrawings/textEdits'
+import { dbUpdateAnnotation } from './canvasDB'
 import { PLAN_OWNER, elevationOwner, elevationAnnotFrame, ownedBy } from '@/src/lib/annotations/owner'
 import { cadLayerView } from '@/src/lib/annotations/cadLayers'
 import { useCadLayerOps, CadLayerManagerModal } from './CadLayers'
@@ -1070,6 +1072,27 @@ export default function CanvasClient({ project: initProject, room: initRoom, wal
     setRoomState(prev => ({ ...prev, shop_3d_shots: shots }))
     void supabase.from('rooms').update({ shop_3d_shots: shots }).eq('id', room.id)
       .then(({ error }) => { if (error) console.error('[shop 3D views]', error) })
+  }
+  // Shop drawings preview edits (z_shop_drawings E1–E3): moved dimension figures are kept
+  // on the room; a moved CAD note is the note itself, so the canvas follows.
+  function savePrintEdits(print_edits: PrintEdits) {
+    setRoomState(prev => ({ ...prev, print_edits }))
+    void supabase.from('rooms').update({ print_edits }).eq('id', room.id)
+      .then(({ error }) => { if (error) console.error('[print edits]', error) })
+  }
+  function moveAnnotationBy(id: string, dx: number, dy: number) {
+    const a = annotations.find(x => x.id === id)
+    if (!a) return
+    captureSnapshot()
+    let geom = translateGeom(a.kind, a.geom, dx, dy)
+    // A note with a leader: the arrow stays on what it points at, only the text end moves.
+    const lead = a.kind === 'text' ? (a.geom as TextGeom).leader : undefined
+    if (lead?.length) {
+      const moved = (geom as TextGeom).leader!
+      geom = { ...(geom as TextGeom), leader: lead.length > 1 ? [...lead.slice(0, -1), moved[moved.length - 1]] : lead }
+    }
+    setAnnotations(xs => xs.map(x => x.id === id ? { ...x, geom } : x))
+    void dbUpdateAnnotation(id, { geom })
   }
   function addShopShot(cam: Camera3DState, hiddenWallIds: string[]) {
     const prev = room.shop_3d_shots ?? []
@@ -5147,6 +5170,7 @@ export default function CanvasClient({ project: initProject, room: initRoom, wal
             }
           }}
           onDeleteShopShot={id => saveShopShots((room.shop_3d_shots ?? []).filter(s => s.id !== id))}
+          shopEdit={{ moveAnnotation: moveAnnotationBy, moveCabLabel: (id, off) => saveCabLabel(id, 'elev', off), savePrintEdits }}
           splashbacks={splashbacks}
           sbInfoFor={sbInfoFor}
           project={project}

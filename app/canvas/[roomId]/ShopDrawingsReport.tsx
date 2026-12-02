@@ -5,7 +5,7 @@
 // named in a warning; it is never rescaled on its own. Drawings can be dragged
 // on the page. Previews are true page layouts (WYSIWYG with the PDF).
 'use client'
-import { useState, useEffect, useRef, useMemo } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { svg2pdf } from 'svg2pdf.js'
 import { armSave, armPrint, reportDoc, saveReport } from './pdfCombine'
 import type { Project, Room, Wall, CabinetInstance, RoomFixture, RoomAnnotation, BenchtopInstance } from '@/src/lib/types'
@@ -33,6 +33,19 @@ import { elevationViews, type ElevSide } from '@/src/lib/shopDrawings/elevationV
 import type { SbPrint } from './useSplashbacks'
 import CanvasContextMenu from './CanvasContextMenu'
 import type { ContextMenuItem } from './canvasTypes'
+import type { LabelOff } from '@/src/lib/labelOffsets'
+import { applyTextEdits, editsKey, textHitAt, parentDelta, type PrintEdits, type TextHit, type TextOff } from '@/src/lib/shopDrawings/textEdits'
+
+/** Editing in the preview (z_shop_drawings E1–E3): drag a CAD note, a cabinet number or a
+ *  dimension figure. Notes and cabinet numbers save their own data (the canvas follows);
+ *  other text is kept per view + scale in rooms.print_edits. */
+export interface ShopEdit {
+  /** Move a CAD note by (dx, dy) in its frame (model mm). */
+  moveAnnotation: (id: string, dx: number, dy: number) => void
+  /** Elevation cabinet number: offset from the cabinet's box centre; null = default spot. */
+  moveCabLabel:   (id: string, off: LabelOff | null) => void
+  savePrintEdits: (edits: PrintEdits) => void
+}
 
 const PAPER: Record<string, { w: number; h: number; label: string }> = {
   A4L: { w: 297, h: 210, label: 'A4' }, A3L: { w: 420, h: 297, label: 'A3' },
@@ -166,7 +179,9 @@ function without(v: LayerView, ...ids: string[]): LayerView {
 }
 
 export default function ShopDrawingsReport({ project, room, walls, cabinets, planResolved, elevResolved, threeDResolved, bt3d, fixtures = [], annotations = [],
-  benchtops = [], benchTopZ, layerSets, activeLayerSetId, scale, paperKey, onDeleteSavedShot, batch, sb }: {
+  benchtops = [], benchTopZ, layerSets, activeLayerSetId, scale, paperKey, onDeleteSavedShot, batch, sb, edit }: {
+  /** Drag text in the preview (the open room only). */
+  edit?: ShopEdit
   /** Splashbacks (z_splashback) — plan band + on the elevations. */
   sb?: SbPrint
   /** Job Reports, several rooms: download as soon as ready, then call this (useBatchDownload). */
@@ -434,6 +449,29 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
   const printedScales = new Set(printed.flatMap(viewsOf).filter(s => s.key !== KEY_SPECS).map(s => scaleOf(s.key)))
   const scaleLabel = printedScales.size > 1 ? 'mixed scales' : `1:${printedScales.size ? [...printedScales][0] : scale}`
 
+  // Text moved in the preview (E1–E3). Generated text (dimension figures…) has no row, so
+  // its offsets live on the room per view + scale and go onto the rendered SVG after each
+  // render; the PDF clones that SVG, so it prints where it shows.
+  const textEdits = room.print_edits?.text ?? {}
+  const [liveText, setLiveText] = useState<{ ek: string; key: string; off: TextOff } | null>(null)
+  const textDrag = useRef<{ hit: TextHit; ek: string; x0: number; y0: number; base: TextOff; d: TextOff; orig: string | null } | null>(null)
+  useLayoutEffect(() => {
+    const run = (key: string, el: SVGSVGElement | null | undefined) => {
+      const ek = editsKey(key, scaleOf(key))
+      applyTextEdits(el, liveText?.ek === ek ? { ...textEdits[ek], [liveText.key]: liveText.off } : textEdits[ek])
+    }
+    run('plan', planRef.current)
+    for (const [k, el] of drawRefs.current) if (k !== KEY_SPECS) run(k, el)
+  })
+  const setTextOff = (ek: string, key: string, off: TextOff | null) => {
+    if (!edit) return
+    const view = { ...textEdits[ek] }
+    if (off && (off.x || off.y)) view[key] = off; else delete view[key]
+    const text = { ...textEdits, [ek]: view }
+    if (!Object.keys(view).length) delete text[ek]
+    edit.savePrintEdits({ ...room.print_edits, text })
+  }
+
   // Drag a drawing on its page preview; the pointer delta converts to paper mm by
   // the page's on-screen width. Double-click puts it back in the middle.
   const [drag, setDrag] = useState<{ key: string; px: number; py: number; ox: number; oy: number; k: number } | null>(null)
@@ -460,6 +498,15 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
   const startDrag = (key: string, pageKey: string, e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return
     setSelected(key)
+    // On a note / cabinet number / dimension figure: move that, not the drawing.
+    const hit = edit && key !== KEY_SPECS ? textHitAt(e.currentTarget, e.clientX, e.clientY) : null
+    if (hit) {
+      e.currentTarget.setPointerCapture(e.pointerId)
+      const ek = editsKey(key, scaleOf(key))
+      textDrag.current = { hit, ek, x0: e.clientX, y0: e.clientY, d: { x: 0, y: 0 }, orig: hit.el.getAttribute('transform'),
+        base: hit.type === 'text' ? (textEdits[ek]?.[hit.key] ?? { x: 0, y: 0 }) : { x: 0, y: 0 } }
+      return
+    }
     const page = pageRefs.current.get(pageKey)
     if (!page) return
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -467,15 +514,45 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
     setDrag({ key, px: e.clientX, py: e.clientY, ox: o.x, oy: o.y, k: paper.w / page.clientWidth })
   }
   const moveDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!drag) return
+    const td = textDrag.current
+    if (td) {
+      // Generated text and cabinet numbers stay on the drawing: past its box they would be clipped and lost.
+      const box = e.currentTarget.getBoundingClientRect(), keep = td.hit.type !== 'annot'
+      const cx = keep ? Math.min(box.right - 4, Math.max(box.left + 4, e.clientX)) : e.clientX
+      const cy = keep ? Math.min(box.bottom - 4, Math.max(box.top + 4, e.clientY)) : e.clientY
+      const d = td.d = parentDelta(td.hit.el, td.x0, td.y0, cx, cy)
+      if (td.hit.type === 'text') setLiveText({ ek: td.ek, key: td.hit.key, off: { x: td.base.x + d.x, y: td.base.y + d.y } })
+      else td.hit.el.setAttribute('transform', `translate(${d.x} ${d.y}) ${td.orig ?? ''}`.trim())
+      return
+    }
+    if (!drag) {
+      if (edit) e.currentTarget.style.cursor = e.currentTarget.dataset.view !== KEY_SPECS && textHitAt(e.currentTarget, e.clientX, e.clientY) ? 'move' : ''
+      return
+    }
     const x = Math.round((drag.ox + (e.clientX - drag.px) * drag.k) * 2) / 2
     const y = Math.round((drag.oy + (e.clientY - drag.py) * drag.k) * 2) / 2
     setOffset(offKey(drag.key), x || y ? { x, y } : undefined)
   }
 
+  const endDrag = () => {
+    const td = textDrag.current
+    textDrag.current = null
+    setDrag(null)
+    if (!td || !edit) return
+    const { hit, d } = td
+    if (hit.type !== 'text') { if (td.orig) hit.el.setAttribute('transform', td.orig); else hit.el.removeAttribute('transform') }
+    setLiveText(null)
+    if (!d.x && !d.y) return
+    if (hit.type === 'annot') edit.moveAnnotation(hit.id, d.x, d.y)
+    else if (hit.type === 'label') {
+      const n = (a: string) => Number(hit.el.getAttribute(a)) || 0
+      edit.moveCabLabel(hit.id, { x: n('x') + d.x - n('data-cx'), y: n('y') + d.y - n('data-cy') })
+    } else setTextOff(td.ek, hit.key, { x: td.base.x + d.x, y: td.base.y + d.y })
+  }
+
   // Right-click a drawing on its page: that view's scale (same as its box in the
   // Sheets row) + re-centre (Mark, 2026-12-02). On a shared sheet each view has its own.
-  const [viewMenu, setViewMenu] = useState<{ key: string; title: string; x: number; y: number } | null>(null)
+  const [viewMenu, setViewMenu] = useState<{ key: string; title: string; x: number; y: number; hit?: TextHit | null } | null>(null)
   const viewMenuGroups = (): ContextMenuItem[][] => {
     if (!viewMenu) return []
     const key = viewMenu.key, cur = scaleOf(key)
@@ -485,8 +562,21 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
         { label: `${scaleOv[key] && cur === n ? '✓ ' : ''}1:${n}`, onClick: () => setScaleOv(key, n) })),
     ]
     const moved = !!offsets[offKey(key)]
+    // Moved text: put one back, or every one in this view (at this scale).
+    const ek = editsKey(key, cur), hit = viewMenu.hit
+    const textItems: ContextMenuItem[] = !edit ? [] : [
+      ...(hit?.type === 'text' && textEdits[ek]?.[hit.key] ? [{ label: 'Reset this text', onClick: () => setTextOff(ek, hit.key, null) }] : []),
+      ...(hit?.type === 'label' && cabinets.find(c => c.id === hit.id)?.label_offsets?.elev
+        ? [{ label: 'Reset cabinet number position', onClick: () => edit.moveCabLabel(hit.id, null) }] : []),
+      ...(Object.keys(textEdits[ek] ?? {}).length ? [{ label: 'Reset all moved text in this view', onClick: () => {
+        const text = { ...textEdits }
+        delete text[ek]
+        edit.savePrintEdits({ ...room.print_edits, text })
+      } }] : []),
+    ]
     return [
       ...(scales.length ? [scales] : []),
+      ...(textItems.length ? [textItems] : []),
       [{ label: 'Re-centre on the page', disabled: !moved, onClick: () => setOffset(offKey(key), undefined) }],
     ]
   }
@@ -548,7 +638,7 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
           }`}>
           {combine ? '☑' : '☐'} One sheet if it fits
         </button>
-        <span className="text-[10px] text-gray-600 self-center ml-1">Drag a drawing to move it · double-click to re-centre · right-click a drawing for its scale</span>
+        <span className="text-[10px] text-gray-600 self-center ml-1">Drag a drawing to move it · double-click to re-centre · right-click a drawing for its scale{edit ? ' · drag a note, cabinet number or dimension figure to move just that' : ''}</span>
       </div>
 
       {ticked.has(KEY_3D) && (
@@ -625,12 +715,13 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
             ),
             <div key={view.key} data-role="drawing" data-view={view.key}
               data-selected={selected === view.key ? '' : undefined}
-              className={`absolute touch-none ${drag?.key === view.key ? 'cursor-grabbing' : 'cursor-grab'} ${selected === view.key && !(box && !box.fits) ? 'outline outline-1 outline-blue-400' : ''} ${box && !box.fits ? 'outline outline-2 outline-amber-500' : ''}`}
+              onDragStart={e => e.preventDefault()}
+              className={`absolute touch-none select-none ${drag?.key === view.key ? 'cursor-grabbing' : 'cursor-grab'} ${selected === view.key && !(box && !box.fits) ? 'outline outline-1 outline-blue-400' : ''} ${box && !box.fits ? 'outline outline-2 outline-amber-500' : ''}`}
               title="Drag to move on the page · double-click to re-centre · right-click for this view's scale"
-              onContextMenu={e => { e.preventDefault(); setSelected(view.key); setViewMenu({ key: view.key, title: view.short ?? view.title, x: e.clientX, y: e.clientY }) }}
+              onContextMenu={e => { e.preventDefault(); setSelected(view.key); setViewMenu({ key: view.key, title: view.short ?? view.title, x: e.clientX, y: e.clientY, hit: edit ? textHitAt(e.currentTarget, e.clientX, e.clientY) : null }) }}
               onPointerDown={e => startDrag(view.key, sheet.key, e)} onPointerMove={moveDrag}
-              onPointerUp={() => setDrag(null)} onPointerCancel={() => setDrag(null)}
-              onDoubleClick={() => setOffset(offKey(view.key), undefined)}
+              onPointerUp={endDrag} onPointerCancel={endDrag}
+              onDoubleClick={e => { if (!(edit && textHitAt(e.currentTarget, e.clientX, e.clientY))) setOffset(offKey(view.key), undefined) }}
               style={box
                 ? { left: pct(box.x, paper.w), top: pct(box.y, paper.h), width: pct(box.w, paper.w) }
                 : { left: pct(MARGIN, paper.w), top: pct(layout.top, paper.h), width: pct(layout.usableW, paper.w), visibility: 'hidden' }}>
