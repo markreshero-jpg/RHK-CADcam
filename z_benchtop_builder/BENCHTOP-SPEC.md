@@ -343,6 +343,10 @@ Built:
   Sidebar Benchtop button reopens the tool menu when in Benchtop mode with it
   closed (only leaves the mode when the menu is open); F4 still toggles.
   Verified headless: typed 1800 × 650 rect; L 2000 / 1500 @ depth 650.
+- [x] **Selected top's outline over the cabinets** (Mark, 2026-12-02): in any
+  benchtop mode the selected top(s) repeat their amber outline (cut-outs
+  included) above walls, cabinets, door swings / drawer lines and grain match —
+  the top itself still draws underneath. Click-through; in-app check pending.
 - [x] **Waterfall joint per edge** (Mark, 2026-10-11): edge.waterfall_join = mitre (default) | butt; B / M toggle on waterfall edges in the panel; plan + elevation label ▼M / ▼B. Mitre = leg to the top surface, 45° at the corner (elevation: band and end-on leg share the diagonal; face-on leg runs to the top edge; 3D: slab cut back by T, leg prism with the 45° face + corner wedge). Butt = the top sits ON the leg (leg stops at the underside; 3D leg box under the top). Phase 4: leg part length = topZ (mitre, both ends 45°) vs base height (butt).
 - [x] **Waterfall legs block cabinets** (Mark, 2026-10-12): `src/lib/waterfallObstacles.ts` — each waterfall leg (edge strip inset by the top thickness, floor to top surface) is added to the `occupied` ranges for cabinet place / move / stretch / paste in plan + elevation, on the wall + side within the mover's depth. Wall units above the top are not blocked. Typed positions in the cabinet panel (`CabinetPanel`, `useCabinetOps`) not yet covered.
 - [x] **Waterfall leg thickness in plan** (Mark, 2026-10-18): plan draws each waterfall leg's inner face — the edge inset by the top's total thickness — as a line in the outline's colour + weight (`benchtops` layer). Line edges only.

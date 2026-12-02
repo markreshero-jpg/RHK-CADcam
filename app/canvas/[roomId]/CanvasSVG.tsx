@@ -1786,6 +1786,22 @@ export default function CanvasSVG({
             sw={layers.w('grain_match', 4) / lz} fs={layers.w('grain_match', 12) / view.zoom} opacity={layers.op('grain_match')} />
         )}
 
+        {/* ── Selected benchtop outline, repeated over the cabinet layers ── F4 Benchtop
+            mode only: the top itself draws under walls + cabinets, so its selection line
+            gets buried. Selection feedback, not a layer item; click-through. */}
+        {isBenchtopMode(mode) && layers.show('benchtops') && benchtops.map(bt => {
+          if (bt.id !== selectedBenchtopId && !btMultiIds?.includes(bt.id)) return null
+          const segs = mode === 'edit_benchtop_shape' && btShapeEdit?.btId === bt.id ? btShapeEdit.segs
+            : mode === 'edit_benchtop_edges' && btEdgeEdit?.btId === bt.id ? btEdgeEdit.segs
+            : btSegments(bt)
+          if (segs.length < 2) return null
+          return (
+            <path key={`btsel${bt.id}`} d={outlinePath(segs, bt.cutout_polygons ?? [])}
+              fill="none" stroke="#f59e0b" strokeWidth={layers.w('benchtops', 2) / lz}
+              strokeLinejoin="round" style={{ pointerEvents: 'none' }} />
+          )
+        })}
+
         {fixturesLayer}
 
         {annotationsLayer}
