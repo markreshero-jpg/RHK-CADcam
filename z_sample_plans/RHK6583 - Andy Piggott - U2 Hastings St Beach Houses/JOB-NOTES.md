@@ -66,10 +66,19 @@ the handles to Push to open. The tables above are the 2420 first pass; this sect
 - Scripts `z_plan_automation/_tmp-6583-rev2.mjs`, `_tmp-6583-rev2-resolve.mjs`.
 - Approval PDF not re-saved yet (the 25/11 one shows 2420).
 
+## Production run R3, 2026-12-02
+
+- Optimiser run **RHK6583-R3 Bathroom**: 14 parts, 5 sheets 2415 x 1211 (Whiteboard 16.5 x 3: 85 / 87 / 3 %,
+  Satin Board 18 White x 2: 89 / 39 %). Mark checked / edited Stage 5 himself. Whiteboard sheet 3 holds only
+  the inner drawer back. R1 (25/11, 4 parts) was nested at the old 2420 height.
+- Files: `C:\Users\mark\SynologyDrive\CNCFiles\RHK6583 - Andy Piggott - U2 Hastings St Beach Houses\Bathroom R3\`
+  (`16mm Whiteboard`, `18mm Satin Board White`, cut sheets + labels + .rhkrun in the run folder).
+- Shop drawings: `PDF\Production\RHK6583 - Andy Piggott - Bathroom Cupboard.pdf`. No kick plan (no kick).
+- Spec block now reads "2pac White 100% Gloss" (Mark's edit), colour TBC note gone.
+
 ## Still open
 
-- Exact white.
-- Approval PDF re-save at 2300.
+- Nothing drawn is open. Approval PDF was never re-saved at 2300 (went straight to production).
 
 ## Approval 2026-11-24
 
