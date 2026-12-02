@@ -50,10 +50,26 @@ The wall in the room is only there to hold the cupboard on the canvas.
 - The two dashed CAD mirror outlines were removed. The "MIRROR INSET" labels and note stay.
 - Script `z_plan_automation/_tmp-6583-mirror.mjs`.
 
+## Rev 2026-12-02: 2300 high, 4 hinges, push to open
+
+Mark dropped the cupboard to **2300** high in the app on 27/11 (TC-01/02/03, doors 314 x 2300) and set
+the handles to Push to open. The tables above are the 2420 first pass; this section supersedes them.
+
+- Hinges were locked at the old heights (top one at 2314, above the door). Now **4 per door:
+  2194, 1583, 971, 360** (top 106 down, bottom 60 above the 300 shelf). No resolver issues.
+- Mirror cut-out kept the original height: profile renamed **Mirror inset — 60 sides, 100 bottom, 300 top**
+  (same id), opening 194 x 1900, top at 2000. By the 8 x 6 rebate and 1 clearance the mirror works out at
+  208 x 1914 x 4, qty 2 - re-read Reports → Glass Order before ordering.
+- Top shelf still at 2000 (300 above it), rail and drawer unchanged.
+- CAD: both TBC clouds and the "HANDLES TBC - 2 OFF" note deleted (Mark's call). Spec block HANDLES =
+  Push to open. Site notes = 670 W x 2300 H x 490 D, 125 clear to the 2430 ceiling. Top dim 300.
+- Scripts `z_plan_automation/_tmp-6583-rev2.mjs`, `_tmp-6583-rev2-resolve.mjs`.
+- Approval PDF not re-saved yet (the 25/11 one shows 2420).
+
 ## Still open
 
-- Handles.
 - Exact white.
+- Approval PDF re-save at 2300.
 
 ## Approval 2026-11-24
 
