@@ -437,8 +437,29 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
   // Drag a drawing on its page preview; the pointer delta converts to paper mm by
   // the page's on-screen width. Double-click puts it back in the middle.
   const [drag, setDrag] = useState<{ key: string; px: number; py: number; ox: number; oy: number; k: number } | null>(null)
+  // A clicked view stays selected (outlined) until a click off it or Esc (Mark, 2026-12-02);
+  // the arrow keys nudge it 1mm (Shift = 5mm).
+  const [selected, setSelected] = useState<string | null>(null)
+  useEffect(() => {
+    if (!selected) return
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA')) return
+      if (e.key === 'Escape') { setSelected(null); return }
+      const d = e.shiftKey ? 5 : 1
+      const v = e.key === 'ArrowLeft' ? [-d, 0] : e.key === 'ArrowRight' ? [d, 0] : e.key === 'ArrowUp' ? [0, -d] : e.key === 'ArrowDown' ? [0, d] : null
+      if (!v) return
+      e.preventDefault()
+      const o = offsets[offKey(selected)] ?? { x: 0, y: 0 }
+      const x = o.x + v[0], y = o.y + v[1]
+      setOffset(offKey(selected), x || y ? { x, y } : undefined)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
   const startDrag = (key: string, pageKey: string, e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return
+    setSelected(key)
     const page = pageRefs.current.get(pageKey)
     if (!page) return
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -575,6 +596,7 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
         const cells = sheet.shots ? shotCells(sheet.shots.length, MARGIN, layout.top, layout.usableW, layout.usableH) : []
         return (
           <div key={sheet.key} ref={el => { if (el) pageRefs.current.set(sheet.key, el); else pageRefs.current.delete(sheet.key) }}
+            onPointerDown={e => { if (!(e.target as HTMLElement).closest('[data-role="drawing"]')) setSelected(null) }}
             className={`relative bg-white shadow-inner rounded-sm overflow-hidden ${n < 0 ? 'hidden' : ''}`}
             style={{ aspectRatio: `${paper.w} / ${paper.h}` }}>
             <div data-role="heading" className="absolute" style={{ left: pct(MARGIN, paper.w), top: pct(MARGIN, paper.h), width: pct(layout.usableW, paper.w) }}>
@@ -602,9 +624,10 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
               </div>
             ),
             <div key={view.key} data-role="drawing" data-view={view.key}
-              className={`absolute touch-none ${drag?.key === view.key ? 'cursor-grabbing outline outline-1 outline-blue-400' : 'cursor-grab'} ${box && !box.fits ? 'outline outline-2 outline-amber-500' : ''}`}
+              data-selected={selected === view.key ? '' : undefined}
+              className={`absolute touch-none ${drag?.key === view.key ? 'cursor-grabbing' : 'cursor-grab'} ${selected === view.key && !(box && !box.fits) ? 'outline outline-1 outline-blue-400' : ''} ${box && !box.fits ? 'outline outline-2 outline-amber-500' : ''}`}
               title="Drag to move on the page · double-click to re-centre · right-click for this view's scale"
-              onContextMenu={e => { e.preventDefault(); setViewMenu({ key: view.key, title: view.short ?? view.title, x: e.clientX, y: e.clientY }) }}
+              onContextMenu={e => { e.preventDefault(); setSelected(view.key); setViewMenu({ key: view.key, title: view.short ?? view.title, x: e.clientX, y: e.clientY }) }}
               onPointerDown={e => startDrag(view.key, sheet.key, e)} onPointerMove={moveDrag}
               onPointerUp={() => setDrag(null)} onPointerCancel={() => setDrag(null)}
               onDoubleClick={() => setOffset(offKey(view.key), undefined)}
