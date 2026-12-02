@@ -251,13 +251,14 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
   const captured = shots.length > 0 && pending.length === 0
   const perSheet = shotsPerSheet(walls)
 
-  // Ticks: remembered per room; by default the plan + walls with cabinets on them.
+  // Ticks: remembered per room; by default the plan + walls with cabinets on them,
+  // back sides included (an island's seating side: Mark 2026-12-02, RHK6478 Kitchen).
   const [ticked, setTicked] = useState<Set<string>>(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(LS_SHEETS) ?? '{}')[room.id]
       if (Array.isArray(saved)) return new Set(saved as string[])
     } catch { /* ignore */ }
-    return new Set(['plan', ...walls.filter(w => cabinets.some(c => c.wall_id === w.id)).map(w => w.id), KEY_3D])
+    return new Set(['plan', ...elevViews.filter(v => cabinets.some(c => c.wall_id === v.wall.id)).map(v => v.key), KEY_3D])
   })
   useEffect(() => {
     try {
