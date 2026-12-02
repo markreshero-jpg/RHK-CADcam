@@ -1,0 +1,15 @@
+{
+  "projectName": "RHK6571 Geraldine Wheaton",
+  "roomName": "Splashbacks",
+  "roomId": "b53876eb-134e-4c57-abcc-d7322cb53eca",
+  "roomHeight": 2400,
+  "walls": [
+    { "x": 0, "y": 1500, "length": 1500, "angle": 270 },
+    { "x": 0, "y": 0, "length": 6800, "angle": 0 }
+  ],
+  "cabinets": [
+    { "def": "WUP", "wall": 2, "offset": 100, "dx": 2448, "dz": 596, "note": "SPLASHBACK 1 - 2448 x 596 x 3 White composite, 2 GPO cut-outs" },
+    { "def": "WUP", "wall": 2, "offset": 2698, "dx": 1400, "dz": 596, "note": "SPLASHBACK 2 - 1400 x 596 x 3 White composite" },
+    { "def": "WUP", "wall": 2, "offset": 4248, "dx": 2445, "dz": 590, "note": "SPLASHBACK 3 - 2445 x 590 x 3 White composite, 2 GPO cut-outs" }
+  ]
+}

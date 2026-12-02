@@ -100,3 +100,13 @@ Backup of every touched row before the run: session scratchpad `rhk6571-rev3-bac
 - CNC: `CNCFiles/RHK6571 - Geraldine Wheaton - 95 Orient Dr, Sunrise Beach/Kitchen R1/16mm Whiteboard` + `/16mm PT Classic White Matt` (programs, cut sheets, labels 173, .rhkrun).
 - PDFs in `_JOBS\...\PDF\Production`: `RHK6571 - Geraldine Wheaton - Kitchen.pdf` (shop drawings 1:25, 6 pages), `... Kitchen KICK PLAN.pdf`, `... Kitchen HARDWARE PICK LIST.pdf`.
 - Bin: Mark buying a 2 x 15 L pull-out from Bunnings (not on the pick list).
+
+## Splashbacks room - 2026-12-02 (Mark's 3 hand sketches; `_tmp-6571-splash-draw.mjs` + `_tmp-6571-splash-cad.mjs`, layout `layouts/rhk6571-splashbacks.json`)
+- New room **Splashbacks** (b53876eb-134e-4c57-abcc-d7322cb53eca): 3 loose panels, **3mm White composite**, drawn as flat WUP carriers on Wall 2 (bottom edge = front, top edge at the wall) so they nest as cut parts with real cut-outs (the splashback tool's pieces don't reach the optimiser; standing custom parts don't take holes).
+  - WC-01 = piece 1: 2448 x 596, GPO centres 165 from the left end + 220 from the right end, 153 up.
+  - WC-02 = piece 2: 1400 x 596, no cut-outs.
+  - WC-03 = piece 3: 2445 x 590, GPO centres 480 from each end, 153 up.
+- Mark: the sketch dims are to the CENTRE of each cut-out. Plan CAD shows the cut-outs + centre dims.
+- New board `Composite Panel 3mm – White` (b3794d9b-34f0-4cb7-88da-3dee78baad46), copied from MDF 3mm.
+- **TBC with Mark:** cut-out size (drawn 95 x 55, sketch gives centres only); sheet size (set 3050 x 1220 - the 2448 / 2445 pieces don't fit a 2440 sheet); cutter for composite (T110 8mm downshear copied from MDF 3mm).
+- Not nested yet.
