@@ -15,7 +15,7 @@ const MOVES = {
   '27de6e88': [-1973, -2000, 'PTO over WC-05'], '02d3fb2f': [-1973, -2000, 'PTO over WC-05'],
   '39f10132': [-500, -670, 'top overhang note off BC-04'],
   '6c9d6c91': [-500, -620, 'oil + spice off TALL DRAWER'],
-  'e4d062f4': [-500, -560, 'Teramo off BIN'],
+  'e4d062f4': [-560, -515, 'Teramo off BIN, under the drawer box lines'],
   '7b5999d3': [-1150, -1010, 'open shelf note under the fixed shelf'],
 }
 const a = (await sb.from('room_annotations').select('id,geom,text').eq('room_id', R).eq('view', 'elevation')).data
