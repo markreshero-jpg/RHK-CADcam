@@ -1,0 +1,179 @@
+[
+  {
+    "id": "187bd9e3-775a-421f-94a5-c0837a1fb701",
+    "label": "WC-02",
+    "dy": 1142,
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "left"
+        }
+      ]
+    }
+  },
+  {
+    "id": "e8388bb8-ffca-4f44-a76f-4bb7e2b58b4a",
+    "label": "WC-03",
+    "dy": 1142,
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        },
+        {
+          "col_index": 1,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "hinges": [
+            1042,
+            520
+          ],
+          "col_index": 0,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "hinges": [
+            1042,
+            520
+          ],
+          "col_index": 1,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "right"
+        }
+      ]
+    }
+  },
+  {
+    "id": "1bc17138-664a-418f-9151-cc2770b10a2d",
+    "label": "WC-04",
+    "dy": 1142,
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "right"
+        }
+      ]
+    }
+  },
+  {
+    "id": "93cbba8e-5220-4899-98d7-6d55f473c58f",
+    "label": "TC-07",
+    "dy": 991,
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        },
+        {
+          "col_index": 1,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "hinges": [],
+          "col_index": 0,
+          "face_type": "door",
+          "handle_id": "none",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "hinges": [],
+          "col_index": 1,
+          "face_type": "door",
+          "handle_id": "none",
+          "row_index": 0,
+          "hinge_side": "right"
+        }
+      ]
+    }
+  },
+  {
+    "id": "f9a50f6c-14ca-410d-81e2-1896f5eb2257",
+    "label": "WC-01",
+    "dy": 759,
+    "face_grid": {
+      "cols": [
+        {
+          "col_index": 0,
+          "width_locked": false
+        },
+        {
+          "col_index": 1,
+          "width_locked": false
+        }
+      ],
+      "rows": [
+        {
+          "row_index": 0,
+          "height_locked": false
+        }
+      ],
+      "zones": [
+        {
+          "col_index": 0,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "left"
+        },
+        {
+          "col_index": 1,
+          "face_type": "door",
+          "row_index": 0,
+          "hinge_side": "right"
+        }
+      ]
+    }
+  }
+]
