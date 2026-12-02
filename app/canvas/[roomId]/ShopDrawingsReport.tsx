@@ -31,6 +31,8 @@ import { IDENTITY_FRAME } from '@/src/lib/annotations/geometry'
 import { isSpecBlock, layoutSpecSheet, drawnBounds } from '@/src/lib/annotations/blocks'
 import { elevationViews, type ElevSide } from '@/src/lib/shopDrawings/elevationViews'
 import type { SbPrint } from './useSplashbacks'
+import CanvasContextMenu from './CanvasContextMenu'
+import type { ContextMenuItem } from './canvasTypes'
 
 const PAPER: Record<string, { w: number; h: number; label: string }> = {
   A4L: { w: 297, h: 210, label: 'A4' }, A3L: { w: 420, h: 297, label: 'A3' },
@@ -450,6 +452,24 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
     setOffset(offKey(drag.key), x || y ? { x, y } : undefined)
   }
 
+  // Right-click a drawing on its page: that view's scale (same as its box in the
+  // Sheets row) + re-centre (Mark, 2026-12-02). On a shared sheet each view has its own.
+  const [viewMenu, setViewMenu] = useState<{ key: string; title: string; x: number; y: number } | null>(null)
+  const viewMenuGroups = (): ContextMenuItem[][] => {
+    if (!viewMenu) return []
+    const key = viewMenu.key, cur = scaleOf(key)
+    const scales: ContextMenuItem[] = key === KEY_SPECS ? [] : [
+      { label: `${scaleOv[key] ? '' : '✓ '}1:${scale} (package scale)`, onClick: () => setScaleOv(key, undefined) },
+      ...SHEET_SCALES.filter(n => n !== scale).map(n => (
+        { label: `${scaleOv[key] && cur === n ? '✓ ' : ''}1:${n}`, onClick: () => setScaleOv(key, n) })),
+    ]
+    const moved = !!offsets[offKey(key)]
+    return [
+      ...(scales.length ? [scales] : []),
+      [{ label: 'Re-centre on the page', disabled: !moved, onClick: () => setOffset(offKey(key), undefined) }],
+    ]
+  }
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-gray-800">
@@ -507,7 +527,7 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
           }`}>
           {combine ? '☑' : '☐'} One sheet if it fits
         </button>
-        <span className="text-[10px] text-gray-600 self-center ml-1">Drag a drawing to move it · double-click to re-centre</span>
+        <span className="text-[10px] text-gray-600 self-center ml-1">Drag a drawing to move it · double-click to re-centre · right-click a drawing for its scale</span>
       </div>
 
       {ticked.has(KEY_3D) && (
@@ -583,7 +603,8 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
             ),
             <div key={view.key} data-role="drawing" data-view={view.key}
               className={`absolute touch-none ${drag?.key === view.key ? 'cursor-grabbing outline outline-1 outline-blue-400' : 'cursor-grab'} ${box && !box.fits ? 'outline outline-2 outline-amber-500' : ''}`}
-              title="Drag to move on the page · double-click to re-centre"
+              title="Drag to move on the page · double-click to re-centre · right-click for this view's scale"
+              onContextMenu={e => { e.preventDefault(); setViewMenu({ key: view.key, title: view.short ?? view.title, x: e.clientX, y: e.clientY }) }}
               onPointerDown={e => startDrag(view.key, sheet.key, e)} onPointerMove={moveDrag}
               onPointerUp={() => setDrag(null)} onPointerCancel={() => setDrag(null)}
               onDoubleClick={() => setOffset(offKey(view.key), undefined)}
@@ -624,6 +645,10 @@ export default function ShopDrawingsReport({ project, room, walls, cabinets, pla
           </div>
         )
       })}
+
+      {viewMenu && (
+        <CanvasContextMenu x={viewMenu.x} y={viewMenu.y} groups={viewMenuGroups()} onClose={() => setViewMenu(null)} />
+      )}
 
       {ticked.has(KEY_3D) && !captured && (
         <Room3DCapture key={captureRun} shots={pending}

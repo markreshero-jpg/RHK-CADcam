@@ -358,6 +358,29 @@ Mark: "if the room is small enough can we have plan and elevation views on one s
 - Checked headless on RHK6612 Bathroom (1:20 A3, Line Drawing Print): plan + Wall 1 on sheet 1, 3D on sheet 2.
 - Tutorial `shop_one_sheet`.
 
+## Editing in the preview + scenes (Mark, 2026-12-02)
+
+Mark: "is there a way we can edit the shop drawings inside the modal? eg. move text as it overlaps other
+text, maybe hide / delete a dimension, add cad in" — then: "save a scene on the canvas ... draw something in
+cad and print it on a shop drawing", "right click on shop drawing page and change the scale there", "per
+scene scale rather than the whole page".
+
+**Locked (Mark, 2026-12-02):**
+1. **The preview is edited in place** — no separate paper-space markup layer over the finished sheet (it
+   would go stale when a cabinet moves, the scale changes or the sheet re-packs).
+2. **One source of truth:** an edit made in the preview saves to the same data the canvas uses, so the
+   canvas, Plan View, Elevation Views and the shop drawings always match.
+3. **Scale is per view** (already so since 2026-11-01); on a shared sheet each view keeps its own scale.
+
+| Phase | Scope | Status |
+|---|---|---|
+| E0 | **Right-click a drawing on its page** → that view's scale (same store as its Sheets-row box, `shop-drawings-scales`) + Re-centre on the page. Works per view on a shared sheet | [x] built 2026-12-02; type-checked only, in-app check pending |
+| E1 | **Move label in the preview:** right-click a cabinet / fixture name → Move label, as on the canvas (`useLabelMove`, saves `label_offsets`). The print SVGs need the label ids + a screen → model-mm conversion; other rooms in Job Reports save straight to the row | [ ] |
+| E2 | **Hide a dimension / move its text:** right-click a dimension → Hide; "Show hidden dims" reset. Automatic dims are rebuilt each draw, so each needs a stable key (view + row + the points it spans); a key that no longer matches is dropped and the dim comes back. Saved per room per view. Open: the canvas draws its dims in other components (PlanCanvas / ElevationSVG) — the same keys must be honoured there for decision 2 | [ ] |
+| E3 | **CAD ribbon on the preview:** the F7 tools on the sheet, writing the same `room_annotations` (plan / wall frames). Build once with z_CAD_tool **A7** (ribbon on the cabinet sheet preview). Selecting + moving existing CAD text comes first (the usual overlap is a note over a cabinet number) | [ ] |
+| E4 | **Scenes:** a named window saved from the canvas (plan or an elevation) that prints as its own view on the shop drawings — for a detail drawn in CAD beside the room. Saved on the room like `shop_3d_shots` (`rooms.shop_scenes`: id, name, view = plan / wall id + side, model-mm rectangle); listed in the Sheets row with its own tick + scale, drags and packs like any view. It is a **live window**, not a snapshot: whatever is inside the rectangle when the PDF is made prints (CAD, cabinets, dims), through the view's layer set. Canvas: right-click empty space → Save scene for shop drawings, then drag the window | [ ] |
+| E5 | Tutorials: right-click scale (with E1), scenes (with E4) | [ ] |
+
 ## Cabinet sheets: detail layers (Mark 2026-11-11)
 
 Mark: "update cabinet sheets report so the drawings are a bit more detailed" — picked internal dimensions,
