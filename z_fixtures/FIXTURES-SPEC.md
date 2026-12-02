@@ -376,6 +376,15 @@ Esc cancels; one undo step.
     spout. Taps group sort 60, **benchtop**, 46 × 146 × 204, Ø35 hole, cutout_off_y −50. Under-bench
     unit not modelled. Swapped onto the RHK6468 Kitchen placeholder (was the Abey Lucia
     stand-in), moved so the tap hole stays put. Not checked in-app.
+  - 2026-12-02 (user, RHK6563): **Roca Diverta 550 in-countertop basin** (Ref 327116..0 = Reece
+    9503109) — Roca publishes a 3DS (export.roca.com product page; also 3D DWG / DXF / FBX), kept
+    in `Basins/Roca_Diverta_550_327116.3ds`. `z_fixtures/make-roca-diverta-glb.mjs` converts it
+    (cm, Z up → metres, Y up, +Z front; creased normals) → `Roca_Diverta_550_Inset_Basin.glb`
+    and writes the plan / elevation outlines (`Roca_Diverta_550.shapes.json`). Put on the
+    existing row (was the semi-recessed stand-in): 550 × 425 × 168.6, **bench_drop 151.5** (rim
+    underside from the mesh, rim 17 above the top), cut-out 520 × 390 R20 kept. Placed copy in
+    RHK6563 Bathroom Vanity got the same (z +3.5). Supplier 3DS → same route. Not checked in-app
+    (dev server wedged).
   - 2026-11-23 (user, RHK6593): **Weber Baby Q Premium Q1200N LPG, Charcoal Grey** — no supplier
     model. `z_fixtures/make-weber-babyq-glb.mjs` re-colours the QX2800N+ GLB (lid / cookbox
     #141414 → #4B4E52) → `Weber_BabyQ_Q1200N_CharcoalGrey.glb` (public + `BBQ/`); the row sizes it
