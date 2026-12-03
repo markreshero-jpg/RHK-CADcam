@@ -1,0 +1,153 @@
+{
+ "projectId": "9e36199c-9067-4f6c-8477-b496616b715d",
+ "roomId": "50f3fe9d-3c36-4ad7-8c35-0f882bad9251",
+ "walls": [
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  }
+ ],
+ "cabinets": [
+  {
+   "def": "BFK",
+   "wall": 2,
+   "offset": 0,
+   "dx": 18,
+   "dy": 864,
+   "dz": 475,
+   "note": "18 filler to the west wall return (on the kick) - scribe on site"
+  },
+  {
+   "def": "BCNR/R",
+   "wall": 2,
+   "offset": 18,
+   "dx": 1432,
+   "dy": 864,
+   "dz": 475,
+   "note": "Blind corner cupboard: 2 doors, blind panel 533 (runs 40 past the east run fronts)",
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width_locked": false
+      },
+      {
+       "col_index": 1,
+       "width_locked": false
+      },
+      {
+       "col_index": 2,
+       "width": 533,
+       "width_locked": true
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "right"
+      },
+      {
+       "col_index": 2,
+       "row_index": 0,
+       "face_type": "false_panel"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "def": "BFK",
+   "wall": 3,
+   "offset": 493,
+   "dx": 40,
+   "dy": 864,
+   "dz": 475,
+   "note": "40 corner filler beside the blind panel"
+  },
+  {
+   "def": "B1D",
+   "wall": 3,
+   "offset": 533,
+   "dx": 400,
+   "dy": 864,
+   "dz": 475,
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width_locked": false
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "right"
+      }
+     ]
+    }
+   },
+   "note": "Drawn 400 (plan 442) to fit the 40 corner filler"
+  },
+  {
+   "def": "D3-SLL",
+   "wall": 3,
+   "offset": 933,
+   "dx": 750,
+   "dy": 864,
+   "dz": 475
+  },
+  {
+   "def": "BFK",
+   "wall": 3,
+   "offset": 1683,
+   "dx": 17,
+   "dy": 864,
+   "dz": 475,
+   "note": "Filler to the south wall (on the kick) - scribe on site"
+  }
+ ]
+}

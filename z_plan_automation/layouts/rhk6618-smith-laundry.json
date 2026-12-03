@@ -1,0 +1,452 @@
+{
+ "projectId": "9e36199c-9067-4f6c-8477-b496616b715d",
+ "roomId": "5198d00a-090a-4719-8c41-c8638ca62010",
+ "walls": [
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "length": 1,
+   "angle": 0
+  }
+ ],
+ "cabinets": [
+  {
+   "def": "BEPF",
+   "wall": 2,
+   "offset": 0,
+   "dx": 16.5,
+   "dy": 880,
+   "dz": 628,
+   "note": "Support panel at the wall, washer / dryer space"
+  },
+  {
+   "def": "BEPF",
+   "wall": 2,
+   "offset": 1316.5,
+   "dx": 16.5,
+   "dy": 880,
+   "dz": 628,
+   "note": "Panel between the washer / dryer space and the tub cupboard"
+  },
+  {
+   "def": "BSK",
+   "wall": 2,
+   "offset": 1333,
+   "dx": 569,
+   "dy": 880,
+   "dz": 610,
+   "rules": {
+    "RAIL_ORIENT": "vertical"
+   },
+   "note": "Tub cupboard - tub model TBC"
+  },
+  {
+   "def": "BFK",
+   "wall": 2,
+   "offset": 1902,
+   "dx": 40,
+   "dy": 880,
+   "dz": 610,
+   "note": "40 corner filler beside the east run blind panel"
+  },
+  {
+   "def": "BCNR/L",
+   "wall": 3,
+   "offset": 0,
+   "dx": 1186,
+   "dy": 880,
+   "dz": 410,
+   "note": "Blind corner: blind panel 668 behind the tub cupboard, door 518",
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width": 668,
+       "width_locked": true
+      },
+      {
+       "col_index": 1,
+       "width_locked": false
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "false_panel"
+      },
+      {
+       "col_index": 1,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "left"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "def": "B2D",
+   "wall": 3,
+   "offset": 1186,
+   "dx": 1036,
+   "dy": 880,
+   "dz": 410
+  },
+  {
+   "def": "BFK",
+   "wall": 3,
+   "offset": 2222,
+   "dx": 40,
+   "dy": 880,
+   "dz": 410,
+   "note": "40 corner filler beside the south return blind panel"
+  },
+  {
+   "def": "BCNR/L",
+   "wall": 4,
+   "offset": 0,
+   "dx": 1050,
+   "dy": 880,
+   "dz": 580,
+   "note": "South return, blind corner: blind panel 470 behind the east run, door 580. 580 carcass to line up with the linen fronts",
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width": 470,
+       "width_locked": true
+      },
+      {
+       "col_index": 1,
+       "width_locked": false
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "false_panel"
+      },
+      {
+       "col_index": 1,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "left"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "def": "T2D",
+   "wall": 4,
+   "offset": 1050,
+   "dx": 400,
+   "dy": 2300,
+   "dz": 580,
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width_locked": false
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height": 780,
+       "height_locked": true
+      },
+      {
+       "row_index": 1,
+       "height": 700,
+       "height_locked": true
+      },
+      {
+       "row_index": 2,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 0,
+       "row_index": 1,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 0,
+       "row_index": 2,
+       "face_type": "door",
+       "hinge_side": "left"
+      }
+     ]
+    }
+   },
+   "note": "Linen: one carcass, 3 doors high"
+  },
+  {
+   "def": "T2D",
+   "wall": 4,
+   "offset": 1450,
+   "dx": 700,
+   "dy": 2300,
+   "dz": 580,
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width_locked": false
+      },
+      {
+       "col_index": 1,
+       "width_locked": false
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height": 780,
+       "height_locked": true
+      },
+      {
+       "row_index": 1,
+       "height": 700,
+       "height_locked": true
+      },
+      {
+       "row_index": 2,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "right"
+      },
+      {
+       "col_index": 0,
+       "row_index": 1,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 1,
+       "face_type": "door",
+       "hinge_side": "right"
+      },
+      {
+       "col_index": 0,
+       "row_index": 2,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 2,
+       "face_type": "door",
+       "hinge_side": "right"
+      }
+     ]
+    }
+   },
+   "note": "Linen: one carcass, 3 pairs of doors high"
+  },
+  {
+   "def": "T2D",
+   "wall": 4,
+   "offset": 2150,
+   "dx": 700,
+   "dy": 2300,
+   "dz": 580,
+   "set": {
+    "face_grid": {
+     "cols": [
+      {
+       "col_index": 0,
+       "width_locked": false
+      },
+      {
+       "col_index": 1,
+       "width_locked": false
+      }
+     ],
+     "rows": [
+      {
+       "row_index": 0,
+       "height": 780,
+       "height_locked": true
+      },
+      {
+       "row_index": 1,
+       "height": 700,
+       "height_locked": true
+      },
+      {
+       "row_index": 2,
+       "height_locked": false
+      }
+     ],
+     "zones": [
+      {
+       "col_index": 0,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 0,
+       "face_type": "door",
+       "hinge_side": "right"
+      },
+      {
+       "col_index": 0,
+       "row_index": 1,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 1,
+       "face_type": "door",
+       "hinge_side": "right"
+      },
+      {
+       "col_index": 0,
+       "row_index": 2,
+       "face_type": "door",
+       "hinge_side": "left"
+      },
+      {
+       "col_index": 1,
+       "row_index": 2,
+       "face_type": "door",
+       "hinge_side": "right"
+      }
+     ]
+    }
+   },
+   "note": "Linen: one carcass, 3 pairs of doors high"
+  },
+  {
+   "def": "TEPF",
+   "wall": 4,
+   "offset": 2850,
+   "dx": 16.5,
+   "dy": 2300,
+   "dz": 598,
+   "note": "Seen end panel to the floor"
+  },
+  {
+   "def": "WOPN",
+   "wall": 3,
+   "offset": 0,
+   "dx": 727,
+   "dy": 700,
+   "dz": 350,
+   "note": "Open oak shelf box (drawing shows 30 thick - drawn in 18 Natural Oak, thickness TBC)"
+  },
+  {
+   "def": "W2D",
+   "wall": 3,
+   "offset": 727,
+   "dx": 689,
+   "dy": 700,
+   "dz": 350
+  },
+  {
+   "def": "W2D",
+   "wall": 3,
+   "offset": 1416,
+   "dx": 689,
+   "dy": 700,
+   "dz": 350
+  },
+  {
+   "def": "W1D",
+   "wall": 3,
+   "offset": 2105,
+   "dx": 345,
+   "dy": 700,
+   "dz": 350
+  },
+  {
+   "def": "WF",
+   "wall": 3,
+   "offset": 2450,
+   "dx": 40,
+   "dy": 700,
+   "dz": 350,
+   "note": "Void corner filler"
+  },
+  {
+   "def": "WF",
+   "wall": 4,
+   "offset": 352,
+   "dx": 58,
+   "dy": 700,
+   "dz": 350,
+   "note": "Void corner filler"
+  },
+  {
+   "def": "W2D",
+   "wall": 4,
+   "offset": 410,
+   "dx": 640,
+   "dy": 700,
+   "dz": 350,
+   "note": "Hanging rail under"
+  }
+ ]
+}
