@@ -56,6 +56,7 @@ import { wallTopPoints } from '@/src/lib/wallProfile'
 import { FillPatternDef, fillPaint } from './FillPattern'
 import { rectEdgeSegs, coverOf, anyExposed, EXPOSED_BOARD_ITEMS } from '@/src/lib/exposedEdges'
 import { kickLocal, kickChain, kickHeightMarks } from '@/src/lib/kickDims'
+import { mergeKickJoins } from '@/src/lib/displayLayers/kickJoins'
 
 /** Report-only page extras (not drawing layers). */
 export interface ElevationPageOptions {
@@ -421,10 +422,12 @@ export default function ElevationPrintSVG({
             })}
 
             {/* Toe kick parts */}
-            {rp.toekick_parts.map((p, i) => {
-              const it = kickPartItem(p.part_key)
-              if (!layers.show(it)) return null
-              const { ex, ey, ew, eh } = tkElevRect(p)
+            {/* kick_joins off: boards that butt end to end draw as one (no join line). */}
+            {(() => {
+              const all = rp.toekick_parts.filter(p => layers.show(kickPartItem(p.part_key))).map(p => ({ key: p.part_key as string, ...tkElevRect(p) }))
+              return layers.show('kick_joins') ? all : mergeKickJoins(all)
+            })().map(({ key, ex, ey, ew, eh }, i) => {
+              const it = kickPartItem(key)
               const { x, y, w, h } = toSVG(ex, ey, ew, eh)
               const pp = lp(it)
               return <rect key={`tk-${i}`} x={x} y={y} width={w} height={h} fill="none" stroke={INK2} opacity={pp.opacity}

@@ -471,6 +471,21 @@ now take their name from their own item `kick_labels` (Labels group, plan, defau
 names still off; the Benchtops set (cabinet names off) turns it off to look as before. Shop drawings
 strip it with `cabinet_labels` (no names on their plan).
 
+### Kick joins (`kick_joins`) ✅ built 2026-12-04 (pending Mark's check)
+- Mark 2026-12-04 (RHK6339, the architect won't accept visible breaks in the kick): keep a vertical-grain kick
+  in 2 pieces but hide the join on the drawings - "once the join is done you won't be able to see it".
+- Layer item `kick_joins` (Kicks, elevation only, default ON). Off = the face / sub front / back boards of one
+  kick that butt end to end at one height draw as **one board** (`mergeKickJoins`, `src/lib/displayLayers/kickJoins.ts`,
+  tests beside it). Only visible matters; style / colour do nothing. Spreaders and returns are untouched.
+- Drawing only: the kick is still cut in pieces. Parts list, JOIN names, optimiser and the KICK PLAN (Kicks set,
+  plan) don't change.
+- Canvas (`ElevationSVG`) + print (`ElevationPrintSVG`: Elevation Views, shop drawings).
+- **Line Drawing Print** has it off (DB, 2026-12-04), so every job's shop-drawing elevations show kicks unbroken.
+  Every other set still shows the joins.
+- Limit: only joins inside one kick (a joined KICK n run, or one cabinet's own kick). Two cabinets with their own
+  kicks side by side still show the line between them - join the kicks.
+- Tutorial lesson owed (lessons.ts had another session's edits in it on the day).
+
 ### Kick dims on the prints ✅ built 2026-11-05 (pending Mark's check)
 - Mark 2026-11-05: shop drawings on the Kicks set didn't show kick depths / lengths; put the
   kick height on the plan too ("normally the only sheet that gets printed off").

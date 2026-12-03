@@ -7,6 +7,45 @@ Quote 18/09/2025: J01 J02 J04 J05 J06 J07 (J03 sun room lining is not ours).
 
 App project `cf31069b-1a56-49ee-91df-dade35f68fde`.
 
+## 2026-11-19 Croft review - DRAWN OFF THE WRONG SET
+
+Shop drawings sent 2026-11-18 were rejected on a quick review (Michael Croft, via Dan / Ana). We drew from
+Tender Issue A 06/08/25. Current set = **WD rev C "Construction Issue Update" 29.04.26** (rev B 12.11.25 in
+between) + **Hollis Specification 29 April 2026 AI 4**, both now in `_JOBS/.../ARCHITECTURALS/` (from Ana's
+Drive link). Joinery sheets = PDF pages 40-45 (WD 70-75). Spec cabinetry section 15 is unchanged.
+
+Croft's items: (1) use the 29/04/26 set, J05 width etc. (2) solid timber tops + pulls = **QLD Spotted Gum**, not
+Blackbutt (3) detail: typical sharknose finger pull (4) note + detail solid timber nosings to J04 / J07 shelving
+(5) show the J06 desk edge trim (6) correct integrated lighting J04 / J07 (7) veneer + solid timber SAMPLES
+(8) J06 integrated power + cut-outs (9) transformer access: J04 bottom cupboard right near HWU; J07 under the
+fixed desk, from the cupboard next to it or a door under the desk (10) **continuous kicks, no visible breaks**
+(11) **no trough to J06** (12) J06 max length before a desk join? align the join to the outrigger, not centred
+(13) **2mm arris edges** noted, no other edge. Drawings must match the architectural detail level.
+
+Rev C changes vs what we drew:
+- J02 (WD 71): unchanged. Pull detail 9 = 35 x 35, 18 x 18 rebate, 450 long, 2mm arris (as ours).
+- J04 (WD 72): lining to lining 2737 approx, D6-D7 frame 2728 (we have 2271 site - check). Open shelving 4
+  EQUAL bays, all 32 (shelves + dividers + nosings), 418 clear, shelf aligns to D7 head / D6 transom, 520 deep
+  + 180 setback. **LF-9 recessed downlights in the shelf** (not an LED strip). Above it: plenum + **removable
+  clear Spotted Gum timber GRILLE** (360 TBC, black inside) in place of our veneer A/C box + panel. Mirror
+  splashback 850. Base 4 EQUAL: 3 drawers | door | door | sink door with HWU. Bench 900, 35 top, 100 kick.
+- J05 (WD 73): bench **2340** (was 2170), 930 high, top + waterfall side 2mm arris, mitred. 650 drawers + 2 EQ
+  doors (1400 nom) + 90 nom past the column (cupboard continues behind). LF-8 spot on the column (by others).
+  **2026-12-04 check (scaled off WD 73 rev C, not confirmed by Croft):** the 2340 plan dim runs ~170 PAST the
+  bench end into the W16 window; the bench itself still scales ~2170 to the window frame, and the elevation adds
+  up to 35 + 650 + 1400 + 90 = 2175. So the bench is not 170 longer - 2340 is to a different reference point.
+  Doors on WD 73 are both hinged at the centre division (ours: left door hinged left, right door hinged right).
+  Kick 100 high, set back 50, timber veneer.
+- J06 (WD 74): overall 4170, **desk 950 deep, NO trough**, **750 desk height** (we have 735), 35 top 2mm arris.
+  Cable slots 250 x 80 at 920 from each end. **Lux Echo Trio 3 x GPO** (ETIA1A1A1T10DBK) recessed in the desk.
+  Cable baskets 650 x 100 under (CMS Electra). 32 recessed solid timber trim hides the supports, 683 clear.
+  Spec still says "full length without joins" - Croft asking max length.
+- J07 (WD 75): 3510 overall = 817 cupboard | 1925 shelving (915 + 32 + 915 + 32s) | 768 cupboard, 310 unit /
+  290 shelf. Bench 750 = desk. Staggered open shelving, 32 veneer + solid nosings, 4 EQUAL rows, 1485 c.o.s,
+  **top of shelf = U/S lintel beam 2240** (measure on site), LF-9 recessed in shelves. AC behind a removable
+  plasterboard panel in the bulkhead (1075 recess) - not ours. Fixed veneer panel under the desk. Tall doors
+  with 450 timber pulls, sharknose bases. Our 33 WC-02 top with the 80 overhang + LED route is not in rev C.
+
 ## Job set-up (Mark 2026-11-11)
 
 > **2026-11-18 (Mark): ALL VENEER -> Spotted Gum, Qld Variety, FSC sourced, every room.** Native colours:
@@ -15,8 +54,8 @@ App project `cf31069b-1a56-49ee-91df-dade35f68fde`.
 > (`d3f12706` / `fe61a9cb`), door colour "Spotted Gum Qld Variety FSC" in the Veneer 17mm range = job fronts
 > (base / wall / tall). Job exposed grid, cabinet overrides (J02 TC-01, J04 WC-03/04, J06/07 WC-01/02), the
 > fillers + WC-02 top custom parts and the spec block / CAD text all switched; every cabinet re-resolved.
-> Script `_tmp-6339-sg.mjs`. **Solid timber stays Blackbutt** (35 tops, J02 timber pulls) - not veneer, TBC.
-> The Blackbutt notes below are history.
+> Script `_tmp-6339-sg.mjs`. ~~Solid timber stays Blackbutt~~ -> **2026-12-03 (Mark): solid timber = QLD Spotted
+> Gum too** (35 tops, J02 timber pulls, shelf nosings), clear matt lacquer. The Blackbutt notes below are history.
 
 - Fronts + exposed: **Veneer 17mm – Blackbutt** (new board `Veneer 17mm`, 2700 x 1205 - was 2408, T102),
   tape **0.5mm Matching 22 – Blackbutt** (50m rolls). Door style `Veneer 17mm` (17 blank,
@@ -52,8 +91,24 @@ Layout `z_plan_automation/layouts/rhk6339-hans-j05-study-bench.json`, post
 - Height: 928 raw floor to underside of window, 14 timber floor to come -> **914 FFL top**,
   carcass 879 incl 100 kick (drawing said 930).
 
+- **Rev C update (Mark 2026-12-04, `_tmp-6339-j05-revc1.mjs`, shots `_tmp-6339-j05-revc-shot.mjs`)** - to Croft WD 73
+  rev C 29.04.26 + Croft's 19/11 review. Sizes stay as site (bench 2170, top 914 - Mark: site measured, leave it).
+  - Doors hinged at the centre division as WD 73: **BC-02 hinged right, BC-03 hinged left** (were left / right).
+  - Kick stays **vertical grain in 2 pieces** (Mark). The join is hidden on the drawings: new layer item
+    `kick_joins`, off in the Line Drawing Print set (all jobs). Spec block now says "continuous - no visible joins".
+  - Sharknose detail is shown ONCE in the set, on the J04 sheet (Mark) - J05 only refers to it.
+  - Spec block: solid laminated top + waterfall side, mitred corner, 2mm arris edges. SITE NOTES: 914 site measured,
+    bench 2170 to the window frame, drawn to WD 73 rev C.
+  - Wall 1 elevation notes (tagged `style.src j05-revc`, a re-run replaces them): 2 DGPOs + switches (nominal,
+    scaled off WD 73) and the LF-8 on the column, all by the electrician; top / arris note; bench butts into W16;
+    sharknose reference; continuous kick. "PORTAL COLUMN (IN FRONT)" label moved up to clear the right DGPO.
+  - Kick set-back checked: ours is 59 behind the door face (40 behind the carcass, shop standard); WD 73 shows 50.
+    Left as is - Mark to say if it should move.
+
 ### Open / TBC
-- [ ] 914 top height (= window underside off finished floor) - confirm.
+- [x] 914 top height - site measured, stays (Mark 2026-12-04).
+- [ ] Kick set-back 59 (ours) v 50 (WD 73) - Mark to decide.
+- [ ] Tell Croft the 2340 on WD 73 runs past the bench end; bench is 2170 to the window frame.
 - [ ] 100 behind the portal column (BC-03 false panel) - OK for now, **check with builder**
   (on the elevation + SITE NOTES).
 - Kick vertical grain, 2 pieces - Mark OK, on the spec block.
@@ -145,10 +200,44 @@ Layout `z_plan_automation/layouts/rhk6339-hans-j04-sink-unit.json`, post `_tmp-6
 - 14 timber lining both ends BY OTHERS: WC-01 / WC-02 WEP 14 x 1314 x 700 (dz 681 + 19), bench top 900
   to shelf top 2214, new display material **Timber Lining 14mm (by others)** `3f6b71d6`, cabinet No CNC.
 
+- **Rev C update (Mark 2026-12-03, `_tmp-6339-j04-revc1.mjs` / `revc2` / `revc3`)** - redrawn to Croft WD 72 rev C
+  29.04.26 (`ARCHITECTURALS/Updated Joinery Extracted.pdf` p3) + Croft's 19/11 review. Widths stay as site (2271).
+  - Base fronts **4 equal** over the 2243: BC-01 D3 560.75 @14 | BC-02 door 560.75 @574.75 | BC-03 sink pair 1121.5
+    @1135.5 (was 580 | 550 | 1113). Sink + tap re-centred on BC-03 (link_x).
+  - WC-03 open shelf: **418 clear** (dy 484, was 420), **520 deep** (was 510), top still at the door head 2214
+    (WALLZ 1730, splashback 830). **Left end back in** (footprint cleared = standard box; top / bottom / back 2177).
+    Top + right side still out to 700.
+  - **32 solid Spotted Gum nosing** on the shelf top + bottom front edge in place of the tape: panels 32 short
+    (size overrides `case_bottom sd 488`, `case_full_top sd 668`, front tape off via `edge_overrides`), two custom
+    parts 32 x 33 x 2177, No CNC, new board `Solid Timber 33mm – Spotted Gum Qld (nosing)` `3dc332c0`. Dividers +
+    ends stay full depth with veneer tape, so the dividers stand 32 past the bottom panel.
+  - **A/C box WC-04 + the 60 shadowline strip removed**: plenum + removable timber grille are BY THE BUILDER now
+    (elevation notes say so; the old A/C notes were reworded in place).
+  - LF-9 downlights (one per bay): **no cut-outs yet**, note + 4 arrows on the elevation. Lighting transformer in the
+    sink cupboard near the HWU: note on the elevation.
+  - **Solid timber = QLD Spotted Gum, job-wide** (Mark: clear matt lacquer stays as the finish, spec says hard wax
+    oil): benchtop material / schedule + pull board renamed `… – Spotted Gum Qld`, every room's spec block, top
+    notes and the J02 pull note switched.
+
+  - Later the same day (`revc4`-`revc6`): **top + bottom run full length 2243, both ends sit between them** (418).
+    Bottom = native rule `BOTTOM_JOIN bottom_outside`; top over the ends = part overrides (`case_full_top ox -33 sw
+    2243`, sides `sh 418`) since there is no top join rule - **check the top-to-end joint drilling before cutting**.
+    Divisions + ends stand **32 past the bottom**: bottom finishes at 488 (panel 456 + 32 nosing), divisions / left
+    end 520, top 700 (668 + nosing), right end 700. Nosings 2243 long.
+  - 2026-12-04 (`revc7`-`revc9`): **right end set back to 520 like the left** (top still 700, stands 180 past both
+    ends). **Solid nosing on every front edge** (Mark): ends 488 panel + 32, divisions 471 panel + 32 (fronts stay at
+    520, 32 past the bottom's nosing). 5 upright nosings 33 x 32 x 418 (custom parts, `side`, no CNC) between the
+    top + bottom; size overrides `case_*_side sd 488`, `int_divider_n sd 471`; front tape off those edges. Spec
+    block, SITE NOTES and the elevation nosing note reworded.
+  - Plan CAD box "TYPICAL SHARKNOSE FINGER PULL - SECTION 1:4" under the plan (Croft item 3):
+    `_tmp-6339-j04-sharknose-det.mjs <roomId> go` drops the same generic detail into any room (own rows only).
+
 ### Open / TBC
-- [ ] A/C box size, exhaust slots. Panel 1 back from the box front + 2 clearance each side - confirm.
-- [ ] Nosings on the shelf (Mark: maybe later).
-- [ ] Back splashback finish (mirror struck out - lining only noted on the ends).
+- [ ] LF-9 cut-out size + position (electrician).
+- [x] End depths: both 520 (Mark 2026-12-04). Top stays 700 - confirm it should stand 180 past the ends.
+- [x] Nosings on the divisions / ends: yes, every front edge (Mark 2026-12-04).
+- [ ] Back splashback finish (rev C says mirror splashback 850; ours works out 830) - by others?
+- [ ] Sharknose finger pull detail + nosing detail for Croft (items 3 / 4), samples (item 7).
 
 ## J06 Desk + J07 Shelf Wall (one room) - drawn 2026-11-12, room `3bd26e44-cc9a-4c6f-bbae-a4fa0d59aeef`
 

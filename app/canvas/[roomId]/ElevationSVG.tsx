@@ -22,6 +22,7 @@ import { wheelZoomFactor } from '@/src/lib/wheelZoom'
 import { getPalette, paletteToPartColors } from '@/src/lib/partPalette'
 import type { ResolvedCabinet, ResolvedCasePart, ResolvedToekickPart, ResolvedFaceZone, ResolvedInternalPart, ResolvedDrawerStack, ResolvedDrawerBoxPart, ResolvedDrawerSlide } from '@/src/lib/resolver/types'
 import { computeElevSeams } from '@/src/lib/cabinetSeams'
+import { mergeKickJoins } from '@/src/lib/displayLayers/kickJoins'
 import {
   computeElevSnap, cabinetElevCorners, ELEV_SNAP_KINDS, ELEV_SNAP_KIND_META,
   type ElevSnapSettings, type ElevSnapResult,
@@ -1649,9 +1650,12 @@ export default function ElevationSVG({
                             opacity={layers.props(casePartItem(p.part_key), z).opacity} style={{ pointerEvents: 'none' }} />
                         )
                       })}
-                      {rp.toekick_parts.filter(p => layers.show(kickPartItem(p.part_key))).map((p, i) => {
+                      {/* kick_joins off: boards that butt end to end draw as one (no join line). */}
+                      {(() => {
+                        const all = rp.toekick_parts.filter(p => layers.show(kickPartItem(p.part_key))).map(p => ({ p, key: p.part_key as string, ...tkElevRect(p) }))
+                        return layers.show('kick_joins') ? all : mergeKickJoins(all)
+                      })().map(({ p, ex, ey, ew, eh }, i) => {
                         const tkP = layers.props(kickPartItem(p.part_key), z)
-                        const { ex, ey, ew, eh } = tkElevRect(p)
                         const { x, y, w, h } = toSVG(ex, ey, ew, eh)
                         const kit = kickPartItem(p.part_key)
                         const fill = layers.colorOf(kit) ?? PART_COLORS[p.part_key] ?? '#f59e0b'

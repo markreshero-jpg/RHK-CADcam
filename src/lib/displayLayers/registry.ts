@@ -107,6 +107,8 @@ export const LAYER_ITEMS: LayerItemDef[] = [
     viewDefaults: { plan: { visible: false } }, hint: 'The boards behind the kick face (sub front + back)' },
   { id: 'kick_spreaders', group: 'kicks', label: 'Spreaders / ladder', views: ALL, default: ON,
     viewDefaults: { plan: { visible: false } } },
+  { id: 'kick_joins',     group: 'kicks', label: 'Kick joins', views: ['elevation'], default: ON,
+    hint: 'The join lines where a kick is made in pieces. Off = the kick draws as one continuous board; it is still cut in pieces (parts list, optimiser and the KICK PLAN are unchanged). Its style / colour do nothing; only visible matters (Mark, 2026-12-04)' },
 
   // Fronts
   { id: 'doors',          group: 'fronts', label: 'Doors',          views: ALL, default: ON },

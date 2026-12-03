@@ -285,6 +285,9 @@ returns on both of them into dishwasher opening."
 
 ## Set kick seams — KS1 (built 2026-11-03, in-app check pending)
 
+> **Hiding the join on drawings (2026-12-04):** layer item `kick_joins` (elevation) off = a split kick draws as one
+> board; the pieces themselves are unchanged. Off in Line Drawing Print. See z_display_layers/DISPLAY-LAYERS-SPEC.md.
+
 Mark, RHK6542 Danny's Robe KICK 1 (2984): "sometimes kicks are easier to be made in one if they are close
 but over 2400 … the pieces can be max 2400 … split line for back kick and sub front, then another field of
 kick face split."
