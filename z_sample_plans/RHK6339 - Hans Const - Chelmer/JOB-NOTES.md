@@ -229,6 +229,10 @@ Layout `z_plan_automation/layouts/rhk6339-hans-j04-sink-unit.json`, post `_tmp-6
     520, 32 past the bottom's nosing). 5 upright nosings 33 x 32 x 418 (custom parts, `side`, no CNC) between the
     top + bottom; size overrides `case_*_side sd 488`, `int_divider_n sd 471`; front tape off those edges. Spec
     block, SITE NOTES and the elevation nosing note reworded.
+  - 2026-12-04 (`revc10`): Mark saw the ends running up through the top in elevation - size overrides (`sw` / `sh`)
+    only show in 3D + the cut list. Top over the ends is now NATIVE: rule `RAIL_JOIN on_top_of_sides` (ends 418
+    stored, top 2243 stored). Overrides left on WC-03 are depths only (`sd`). The "no top join rule" line above is
+    wrong - use `RAIL_JOIN` for this, never `sw` / `sh` overrides.
   - Plan CAD box "TYPICAL SHARKNOSE FINGER PULL - SECTION 1:4" under the plan (Croft item 3):
     `_tmp-6339-j04-sharknose-det.mjs <roomId> go` drops the same generic detail into any room (own rows only).
 
@@ -334,7 +338,10 @@ Mark's answers 2026-11-12:
 - [x] Top's right end butts the door jamb (rev 2) - no edge.
 - [ ] Beam size 150 x 215 scaled off the drawing - confirm. (Top now starts at 147, beam drawn 150 deep -
   3 overlap; one of them to match the other.)
-- [ ] Door frame height 2260 assumed (door head over the 2227 leaf) - confirm.
+- [x] Door frame height: **2240** (Mark 2026-12-04, `_tmp-6339-j07-jamb3.mjs`). It was drawn at 2260 from the old
+  2227 + 33 guess and stood 20 over the J07 top. WD 75 rev C: top of shelf = U/S lintel beam 2240 = D5 transom, one
+  line. BC-04 jambs 2209 + head 2209-2240; WC-02 top face 2240 and TIMBER BEAM U/S 2240 already there. All three
+  still "measure on site".
 - [ ] 3547 final measure (Rory).
 
 ## Other rooms - not drawn
