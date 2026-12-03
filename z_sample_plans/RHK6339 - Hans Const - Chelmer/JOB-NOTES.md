@@ -288,10 +288,48 @@ Mark's answers 2026-11-12:
   elevation. Base doors sharknose. TC-02 hinges [100, 850, 1389] off the shelf holes (rev 1).
 - Mark's "Infil" sketch = the desk height, 735 so everything lines up.
 
+- **Rev C update (Mark 2026-12-04, `_tmp-6339-j06-revc1.mjs` - `revc4`)** - redrawn to Croft WD 74 / 75 rev C
+  29.04.26 (`ARCHITECTURALS/Updated Joinery Extracted.pdf` p5-6) + Croft's 19/11 review. Everything above this
+  line about 735 / the trough / the 80 overhang + LED route is history. Rows before the change:
+  `z_plan_automation/_bak-6339-j06-j07-before-revc.json`.
+  - Mark's calls: **site widths stay** (810 | 1008.5 x 2 | 720, 4496 / 3697); **desk join stays at the centre**
+    2248 for now (outrigger position from the next site visit); **J07 top kept, no route**; transformer access
+    through BC-02; nosings as the drawing; LF-9 as a note only.
+  - **Desk + bench 750 FFL** (was 735): BC-01 / 02 / 03 dy 615, tops `height_mm` 715. TC-01 / TC-02 / WC-01 stand
+    at 750, dy 1457. TC-03 dy 2107.
+  - **Desk full depth 960 to the wall, no trough** (rev C 950): Desk A / B polygons y 0-960, back edge = wall.
+    **Cable slots 250 x 80** as top cut-outs, 920 from the W17 wall and 920 from the J07 face (x 920-1170 and
+    3021-3271, y 25-105). Lux Echo Trio GPO at the centre = note only (cut-out to the maker's template).
+  - **Desk edge trim** (Croft 5) = BC-06 on Wall 2: BUP + one custom part 32 x 19 x 4191, solid Spotted Gum, No CNC,
+    50 back from the desk front, underside 683. Thickness + set-back scaled off the section - TBC.
+  - **J07 top WC-02**: top face = beam U/S **2240** (rev C, measure on site; beam BC-05 moved up to 2240), runs
+    under the beam from the window wall, 3697 long, flush with the fronts: 273 panel + 32 nosing = 305. LED route
+    op deleted.
+  - **WC-01 open shelving staggered** (rev C): hsplit of 4 equal rows (339.5 clear), each a vsplit - centre
+    division on rows 1 + 3 (from the bottom), divisions at 463 from each end on rows 2 + 4 (middle bay 959).
+    3 full-width shelves, 6 short divisions.
+  - **32 solid Spotted Gum nosing on every front edge** of WC-01 (2 ends, 3 shelves, 6 divisions) + the WC-02 top
+    front edge, full length: size overrides `sd` 273 (ends) / 256 (shelves, divisions), front tape off, 12 custom
+    parts on the nosing board `3dc332c0`, No CNC (as J04 WC-03).
+  - Pulls back to 770-1220 AFF (handle_inset 987), TC-02 hinges [100, 850, 1354].
+  - CAD: old notes reworded in place, spec block + SITE NOTES rewritten, new notes tagged `style.src
+    rhk6339-j06-revc` (nosing, kick continuous, transformer access, cable slots / GPO / baskets). No sharknose
+    detail box here: shown once in the set, on the J04 sheet (Mark). Shots `_tmp-6339-j06-revc-shot.mjs`.
+
 ### Open / TBC
-- [ ] J07 left bay 810 (drawing 760) so its side lines up with the desk front 960; open bays 1008.5
-  (drawing 940) to take up the 3547. Check with Mark.
-- [ ] Desk 830 + 130 trough nominal - confirm.
+- [ ] **Kick continuous** (Croft 10): KICK 1 is 3547, cut as 3 pieces of 1182 (vertical grain, 2700 sheet). As J05:
+  joins hidden on the drawings (`kick_joins` layer item off in Line Drawing Print); "no visible breaks" noted on
+  the elevation. Check the print shows no joins.
+- [ ] J07 top 3697 x 273 + 3697 nosing: longer than the 2700 sheet - join position or long stock.
+- [ ] Nosing along the whole top (over the doors too), or over the open shelving only? Drawn full length.
+- [ ] Desk join: outrigger position (next site visit) + max one-piece length for Croft (item 12).
+- [ ] Beam U/S 2240 + desk back edge at the window: measure on site.
+- [ ] Trim 19 thick, 50 set back - confirm. Transformer access opening size (electrician).
+- [ ] Lux Echo Trio cut-out size (maker's template). LF-9 cut-out size + position.
+- [ ] Nosing detail drawing for Croft (item 4), samples (item 7).
+- [ ] J07 left bay 810 (rev C 817) so its side lines up with the desk front 960; open bays 1008.5
+  (rev C 915 + 32) to take up the 3547; right cupboard 720 (rev C 768). Site widths kept (Mark 2026-12-04).
+- [x] Desk depth: 960 to the wall, no trough (rev C).
 - [x] LED: open shelves only, 18.5 x 9, electrician supplies + fits (rev 2).
 - [x] Top's right end butts the door jamb (rev 2) - no edge.
 - [ ] Beam size 150 x 215 scaled off the drawing - confirm. (Top now starts at 147, beam drawn 150 deep -
