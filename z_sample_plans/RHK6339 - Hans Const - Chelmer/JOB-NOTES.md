@@ -46,6 +46,11 @@ Rev C changes vs what we drew:
   plasterboard panel in the bulkhead (1075 recess) - not ours. Fixed veneer panel under the desk. Tall doors
   with 450 timber pulls, sharknose bases. Our 33 WC-02 top with the 80 overhang + LED route is not in rev C.
 
+**2026-12-04: rev C set saved for approval** - all 4 rooms, 14 pages, Line Drawing Print:
+`_JOBS/.../PDF/Drawings to be Approved/RHK6339 - Hanscon - Chelmer - J02, 04, 05, 06 ,07 Shop Drawings Rev C 04.12.26.pdf`
+(the 18/11 PDF is still beside it). Reply-all draft to Ana / Dan answering Croft's 13 items is in Mark's Outlook Drafts -
+samples (item 7) and the max desk length (item 12) left for Mark to fill in. "Mark Up For Ai" CAD layer set to not print.
+
 ## Job set-up (Mark 2026-11-11)
 
 > **2026-11-18 (Mark): ALL VENEER -> Spotted Gum, Qld Variety, FSC sourced, every room.** Native colours:
