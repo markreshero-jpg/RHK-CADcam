@@ -851,6 +851,32 @@ blocks (Mark: later).
   "duplicate the overheads and base run, same walls" → 3 walls, top line 2340 (to match), 6
   copies @ the same offsets with their fronts / handles, check ✓; undone (the empty "AI Copy Test" room is left in RHK1234).
 
+## RHK6618 kitchen chat review (2026-12-03, Mark: "it got a lot of stuff wrong")
+
+The plan reader drew the RHK6618 kitchen at standard-handle depths with raw fronts, an empty oven tower
+between two loose panels, island back panels on the cabinet backs, a 3-wide fridge panel and no
+finger-grab detail, and told Mark "the job doesn't name an external finish" while the job brief said
+sharknose, coloured board and oak overheads. Fixed in the rules (the kitchen itself was corrected by hand):
+
+- **Job brief goes to the AI** (`shopRules.loadAiContext`): `projects.notes` (the brief written when the
+  job is set up) now rides in `<job_notes>` with `projects.ai_notes`. It was never sent before.
+- **Set-up block** (`draw.ts loadSetup`): two new lines, Handles and Fronts, each `set` / `NOT SET`.
+  NOT SET + notes silent = ask. `ask_questions` takes 6 questions (was 4).
+- **`drawRules.ts`**: depths by handle type (bench − 40 standard, bench − 25 finger pull / sharknose) ·
+  panel thickness = the front board's (16 board → 16.5), not the architect's 18 · a run end against a
+  wall is a filler on the kick, never an end panel · void corner filler pair (40 showing each, B = 40 +
+  A's thickness, lapping; equal pairs stay equal; "VOID CORNER" markup) · oven tower = one clear space,
+  no loose panels (the WOT kit brings its own) · integrated D/W door flagged, not silently missing ·
+  fridge: side panel as deep as the fridge space, overhead front line − 150..200, hopper = one
+  top-hinged door · boxed island vs seating overhang (read the back elevation; never assume an overhang) ·
+  door-over-door tall = T1D + a second row · new FOLLOW-UPS section: what the plan can't do (handles /
+  colours, join kicks, under panel set back 20, rails on edge, D/W door, tower kit, tops) is listed at
+  the end of the summary under "Still to do after Apply".
+
+Still open (not built): the plan can't place kits, set face grids, join kicks or add under panels in the
+same Apply — they stay as listed follow-ups for the chat helper. An "apply the follow-ups" second step
+would close that.
+
 ## Open items (check while building)
 
 - Plan-view markup (only elevations so far); WCNR (overhead blind corner).

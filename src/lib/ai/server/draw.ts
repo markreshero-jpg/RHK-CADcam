@@ -34,13 +34,13 @@ export const CAD_SOURCE = 'cad:'
 
 const ASK_TOOL: Anthropic.Tool = {
   name: 'ask_questions',
-  description: 'Ask the user everything you need before drawing, in ONE go (up to 4 questions, each with 2–4 short answer buttons; they can also type). Ends this turn; their answers come back and you carry on. Use it for set-up that is NOT SET, and anything the plan leaves open that the rules say to ask about.',
+  description: 'Ask the user everything you need before drawing, in ONE go (up to 6 questions, each with 2–4 short answer buttons; they can also type). Ends this turn; their answers come back and you carry on. Use it for set-up that is NOT SET, and anything the plan leaves open that the rules say to ask about.',
   input_schema: {
     type: 'object',
     properties: {
       intro: { type: 'string', description: 'One short line, e.g. "Before I draw this kitchen:"' },
       questions: {
-        type: 'array', minItems: 1, maxItems: 4,
+        type: 'array', minItems: 1, maxItems: 6,
         items: {
           type: 'object',
           properties: {
@@ -144,9 +144,11 @@ const PLAN_TOOL: Anthropic.Tool = {
 
 const SYSTEM = `You are RHK CADcam's plan reader. RHK is a cabinet-making workshop. You read a customer's kitchen / joinery plan (PDF) or a site sketch (photo) and turn it into a room plan the app draws: the job / room set-up, walls, and the library cabinets on them with exact offsets. You never draw on screen — you only return the plan with the room_plan tool, once.
 
+READ THE JOB NOTES FIRST (<job_notes>): they carry the scope, finishes and handles the client agreed. They decide carcass depths (finger pull / sharknose = 575 for a 600 bench), panel thicknesses and what to ask. Never tell the user the job doesn't say something the notes say.
+
 Work carefully: read every elevation and the plan view, add up each dimension chain, check it against the wall length, then decide. Use find_library to check codes you're not sure of.
 
-ASK FIRST (Mark's rule): before calling room_plan, if any set-up the drawing needs is NOT SET (kick height; tall height when there are talls; overhead top line when there are overheads), or the plan leaves a dishwasher's type open, or an island has no back panel shown, call ask_questions ONCE with all of those together (up to 4) — offer what the plan suggests as the first option. Then draw to the answers and put the newly set values in room_plan.setup. If everything is set and clear, don't ask — draw. Anything else you can't read goes in tbc; never guess a size.
+ASK FIRST (Mark's rule): before calling room_plan, if any set-up the drawing needs is NOT SET (kick height; tall height when there are talls; overhead top line when there are overheads), or the plan leaves a dishwasher's type open, or an island has no back panel shown, or the handles / the front board are NOT SET and the job notes don't name them, or an island's back elevation doesn't settle where its panels sit, call ask_questions ONCE with all of those together (up to 6) — offer what the plan or the job notes suggest as the first option. Then draw to the answers and put the newly set values in room_plan.setup. If everything is set and clear, don't ask — draw. Anything else you can't read goes in tbc; never guess a size.
 
 ${DRAW_RULES}`
 
@@ -180,8 +182,8 @@ const dyOf = (cd: unknown, cls: string) => ((cd ?? {}) as Record<string, { dy?: 
  */
 async function loadSetup(projectId: string, roomId: string) {
   const [{ data: room }, { data: job }, { data: rooms }] = await Promise.all([
-    supabase.from('rooms').select('id, name, rule_overrides, class_dimension_defaults, soffit_height, wall_cabinet_top, room_dy').eq('id', roomId).single(),
-    supabase.from('projects').select('id, rule_overrides, class_dimension_defaults').eq('id', projectId).single(),
+    supabase.from('rooms').select('id, name, rule_overrides, class_dimension_defaults, soffit_height, wall_cabinet_top, room_dy, handle_schedule_id, door_style_override_id, base_door_style_id').eq('id', roomId).single(),
+    supabase.from('projects').select('id, rule_overrides, class_dimension_defaults, handle_schedule_id, default_door_style_id, base_door_style_id').eq('id', projectId).single(),
     supabase.from('rooms').select('id').eq('project_id', projectId).neq('id', roomId),
   ])
   const otherIds = ((rooms ?? []) as { id: string }[]).map(r => r.id)
@@ -200,6 +202,8 @@ async function loadSetup(projectId: string, roomId: string) {
     `- Tall height (incl. kick): ${val(dyOf(r.class_dimension_defaults, 'tall'), dyOf(j.class_dimension_defaults, 'tall'))}`,
     `- Overhead height: ${val(dyOf(r.class_dimension_defaults, 'wall'), dyOf(j.class_dimension_defaults, 'wall'))}`,
     `- Overhead top line: ${top}`,
+    `- Handles (handle schedule): ${r.handle_schedule_id ? 'set (room)' : j.handle_schedule_id ? 'set (job)' : 'NOT SET — take them from the job notes (sharknose / finger pull = 575 carcass for a 600 bench); if the notes do not say, ASK'}`,
+    `- Fronts (door style / board): ${r.door_style_override_id || r.base_door_style_id ? 'set (room)' : j.default_door_style_id || j.base_door_style_id ? 'set (job)' : 'NOT SET — the fronts are the default raw board. Take the board + thickness from the job notes; if they do not say, ASK. Say in the summary that the colours still need setting'}`,
     `- Ceiling: ${r.room_dy ?? 'NOT SET'} (room) — if the plan / sketch gives a different ceiling height, put it in setup.ceiling; don't just give the walls that height`,
     `New set-up values will be saved to the ${firstRoom ? 'JOB (this is its first room)' : 'ROOM (other rooms already have cabinets)'}.`,
   ].join('\n')
@@ -309,7 +313,7 @@ export async function runDrawTurn(args: DrawArgs): Promise<DrawResult> {
     const ask = uses.find(u => u.name === 'ask_questions')
     if (ask) {
       const q = ask.input as { intro?: string; questions?: { question: string; options: string[] }[] }
-      const items = (q.questions ?? []).slice(0, 4).map(x => ({ text: x.question, options: x.options.slice(0, 4) }))
+      const items = (q.questions ?? []).slice(0, 6).map(x => ({ text: x.question, options: x.options.slice(0, 4) }))
       question = { text: q.intro?.trim() || 'Before I draw this:', options: [], items }
       // The questions show as button groups under this; the text is just the lead-in.
       reply = q.intro?.trim() || text || 'Before I draw this, a few things the job / plan don\'t settle:'
