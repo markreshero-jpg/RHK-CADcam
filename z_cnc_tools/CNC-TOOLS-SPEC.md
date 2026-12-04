@@ -39,7 +39,13 @@ Matched against CV's posted shaker program `z_panel_optimizer/R300301A.anc`.
 1. **Each step's own depth wins**; the operation's depth only fills in for a step
    with none (reverses e774351 — Mark: "in CV operation depth was 0 and each tool
    had its own depth"). A depth ≥ the board thickness = right through
-   (+ profile |through_cut_z|).
+   (+ profile |through_cut_z|). With a machine onion skin the through outline
+   stops at thickness − skin; its through lap is held back and cut in the
+   **separation pass, just before that part's own outline** (04/12/26, after the
+   RHK6583-R3 mirror door frames moved during outline roughing — machine check
+   pending). A different tool from the outline tool, or no matching part: its own
+   section between roughing and separation. 6th face program A cuts through
+   straight away (no separation pass there).
 2. **square_off = corners only** (CV corner clean-up): wall → corner → wall, arc back
    round the previous tool's fillet. Cleans the radius left by the previous area
    step's bit (`cleanup_radius_mm` overrides). Never falls back to a full lap.

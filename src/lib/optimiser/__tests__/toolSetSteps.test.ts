@@ -94,6 +94,43 @@ describe('through cut', () => {
     const plunges = ls.filter(l => /^G1 Z-/.test(l)).map(l => num(l, 'Z'))
     expect(plunges).toEqual([-16.7, -18.2])
   })
+  // RHK6583-R3 mirror doors: the opening went through before the outline was
+  // roughed, and the thin frame moved. The through lap now waits for the
+  // separation pass and runs just before that door's own outline.
+  describe('door opening through lap waits for the separation pass', () => {
+    const doors: NestedSheet = { ...sheet, placements: [
+      { uid: 'door', baseUid: 'door', label: 'Door', x: 60, y: 60, w: 680, h: 417, rotated: false },
+      { uid: 'panel', baseUid: 'panel', label: 'Panel', x: 800, y: 60, w: 300, h: 200, rotated: false },
+    ] }
+    const run = (toolNumber: number) => generateSheetGcode({ sheet: doors, thickness: 18, profile: { ...profile, onion_skin_z: 1.3 }, drills: [],
+      routes: [area({ toolNumber: 102, toolDiameter: 10, depth: 99, maxDepthPerPass: 20, partKey: 'door' })], toolNumber, toolDiameter: 10 }).split(/\r?\n/)
+
+    it('same tool as the outline: skin lap, roughing, then through lap right before the door outline', () => {
+      const ls = run(102)
+      const at = (s: string) => ls.findIndex(l => l.includes(s))
+      const skinLap = at('cut through with the part'), rough = at('Roughing pass'), sep = at('Separation pass'), thru = at('Through cut-out in Door - cut through onion skin')
+      expect(skinLap).toBeGreaterThan(-1)
+      expect(skinLap).toBeLessThan(rough)
+      expect(thru).toBeGreaterThan(sep)
+      // nothing goes below the skin before the separation pass
+      expect(ls.slice(0, sep).filter(l => /^G1 Z-/.test(l)).every(l => num(l, 'Z') >= -16.7 - 1e-6)).toBe(true)
+      // the through lap is followed straight away by the door's own separation
+      expect(ls[thru + 1]).toMatch(/^G0 X105 Y105\b/)
+      expect(ls[thru + 2]).toMatch(/^G1 Z-18\.20* /)
+      const next = ls.findIndex((l, i) => i > thru && l.startsWith('(Part '))
+      expect(ls[next]).toBe('(Part Door)')
+      expect(ls.filter(l => l.startsWith('T102'))).toHaveLength(1)
+    })
+    it('another tool: through lap gets its own section between roughing and separation', () => {
+      const ls = run(101)
+      const at = (s: string) => ls.findIndex(l => l.includes(s))
+      const rough = at('Roughing pass'), sep = at('Separation pass'), thru = at('Through cut-out in Door - cut through onion skin')
+      expect(thru).toBeGreaterThan(rough)
+      expect(thru).toBeLessThan(sep)
+      expect(ls.slice(0, thru).filter(l => /^G1 Z-/.test(l)).every(l => num(l, 'Z') >= -16.7 - 1e-6)).toBe(true)
+      expect(ls.filter(l => /^T10[12]\b/.test(l)).map(l => l.slice(0, 4))).toEqual(['T102', 'T101', 'T102', 'T101'])
+    })
+  })
   it('a blind outline ignores the onion skin', () => {
     const ls = generateSheetGcode({ sheet, thickness: 18, profile: { ...profile, onion_skin_z: 1.3 }, drills: [],
       routes: [area({ depth: 5 })], toolNumber: 101, toolDiameter: 10 }).split(/\r?\n/)

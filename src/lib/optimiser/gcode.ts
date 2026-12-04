@@ -685,7 +685,12 @@ export function generateSheetGcode(input: GcodeInput): string {
   // Cut BEFORE the part perimeter so the part is still fully held. Each carries its
   // own router bit (grouped → one tool change). All run on the back/material-up pass
   // for now — plane_kind/front-face flip is Phase B §3a/b/d, not yet built.
-  if (input.routes?.length) emitRoutes(emitRouterSection, f, fz, input.routes, p, mapX, mapY, safeZ, thickness)
+  // With an onion skin, a through outline (glass / mirror door opening) stops at
+  // the skin here; its through lap comes back in `deferred` and is cut in the
+  // separation pass below. Not on 6th face program A — no parts are cut out there.
+  const deferred = input.routes?.length
+    ? emitRoutes(emitRouterSection, f, fz, input.routes, p, mapX, mapY, safeZ, thickness, hasSkin && !input.sixthFaceA)
+    : []
 
   // ── 5-6. ALL routing — inside-out, smallest part first ──────────────────────────
   // Runs through the same section helper as the pocket and internal-feature
@@ -726,34 +731,63 @@ export function generateSheetGcode(input: GcodeInput): string {
       }
     }
   })
-  else emitRouterSection(input.toolNumber, input.toolDiameter, (emitR, cR) => {
-    if (p.cutter_compensation !== 'off' && toolR <= 0) cR('WARN: cutter compensation requested but routing tool diameter unknown - parts may cut undersized')
-    if (hasSkin) {
-      // Phase 1: rough every part down to the onion-skin depth (parts stay held),
-      // smallest first.
+  else {
+    type Sink = (s: string) => void
+    const warnComp = (cR: Sink) => {
+      if (p.cutter_compensation !== 'off' && toolR <= 0) cR('WARN: cutter compensation requested but routing tool diameter unknown - parts may cut undersized')
+    }
+    // Deferred through laps (door openings roughed to the skin by emitRoutes).
+    // Cut with the perimeter tool and belonging to a part on this sheet: run
+    // just before that part's own separation. Anything else (another tool, or
+    // no matching part): its own section between roughing and separation.
+    const placed = new Set(sheet.placements.map(pl => pl.uid))
+    const throughWithPart = new Map<string, string[]>()
+    const throughLoose: DeferredThrough[] = []
+    for (const d of deferred) {
+      if (d.toolNumber === input.toolNumber && d.partKey && placed.has(d.partKey)) {
+        throughWithPart.set(d.partKey, [...(throughWithPart.get(d.partKey) ?? []), ...d.lines])
+      } else throughLoose.push(d)
+    }
+    // Phase 1: rough every part down to the onion-skin depth (parts stay held),
+    // smallest first.
+    const rough = (emitR: Sink, cR: Sink) => {
       cR('Roughing pass - leave onion skin')
       for (const pl of ordered) {
         cutHoles(emitR, cR, pl, roughDepth, 0)
         cR(`Part ${pl.label}`)
         routePerimeter(emitR, f, fz, pl, roughDepth, stepDown, safeZ, thickness, p, mapX, mapY, flipWinding, 0, toolR, input.toolNumber, outlineOf(pl))
       }
-      // Phase 2: separate every part — cut through the remaining skin, smallest
-      // first again so the big parts are the last to come free.
+    }
+    // Phase 2: separate every part — cut through the remaining skin, smallest
+    // first again so the big parts are the last to come free. A part's cut-outs
+    // and door opening go through first, then its outline.
+    const separate = (emitR: Sink, cR: Sink) => {
       cR('Separation pass - cut through onion skin')
       for (const pl of ordered) {
         cutHoles(emitR, cR, pl, throughDepth, roughDepth)
+        throughWithPart.get(pl.uid)?.forEach(l => emitR(l))
         cR(`Part ${pl.label}`)
         routePerimeter(emitR, f, fz, pl, throughDepth, stepDown, safeZ, thickness, p, mapX, mapY, flipWinding, roughDepth, toolR, input.toolNumber, outlineOf(pl))
       }
-    } else {
+    }
+    // (each routePerimeter already lifts to safe Z; the footer/template homes)
+    if (!hasSkin) emitRouterSection(input.toolNumber, input.toolDiameter, (emitR, cR) => {
+      warnComp(cR)
       for (const pl of ordered) {
         cutHoles(emitR, cR, pl, throughDepth, 0)
         cR(`Part ${pl.label}`)
         routePerimeter(emitR, f, fz, pl, throughDepth, stepDown, safeZ, thickness, p, mapX, mapY, flipWinding, 0, toolR, input.toolNumber, outlineOf(pl))
       }
+    })
+    else if (!throughLoose.length) emitRouterSection(input.toolNumber, input.toolDiameter, (emitR, cR) => { warnComp(cR); rough(emitR, cR); separate(emitR, cR) })
+    else {
+      emitRouterSection(input.toolNumber, input.toolDiameter, (emitR, cR) => { warnComp(cR); rough(emitR, cR) })
+      const byTool = new Map<number, DeferredThrough[]>()
+      for (const d of throughLoose) byTool.set(d.toolNumber, [...(byTool.get(d.toolNumber) ?? []), d])
+      for (const [toolN, ds] of byTool) emitRouterSection(toolN, ds[0].toolDiameter, emitR => { ds.forEach(d => d.lines.forEach(l => emitR(l))) }, ds[0].rpm)
+      emitRouterSection(input.toolNumber, input.toolDiameter, separate)
     }
-    // (each routePerimeter already lifts to safe Z; the footer/template homes)
-  })
+  }
 
 
   // ── 7-10. Shutdown ───────────────────────────────────────────────────────────
@@ -779,6 +813,11 @@ export function generateSheetGcode(input: GcodeInput): string {
 // Emits one routing section behind a tool-change block. Supplied by
 // generateSheetGcode, which owns the work offset, head tracking and section
 // closing; the section itself only lays out its own geometry.
+// The through lap of an internal through outline (glass / mirror door opening),
+// held back by emitRoutes so it runs in the perimeter separation pass. `lines`
+// is the finished G-code: comment, approach, plunge, lap, retract.
+interface DeferredThrough { partKey?: string; toolNumber: number; toolDiameter: number; rpm?: number | null; lines: string[] }
+
 type RouterSection = (
   toolNumber: number,
   toolDiameter: number | null | undefined,
@@ -902,7 +941,9 @@ function emitRoutes(
   f: (v: number) => string, fz: (v: number) => string,
   routes: SheetRoute[], p: PostProfile,
   mapX: (x: number) => number, mapY: (y: number) => number, safeZ: number, thickness: number,
-) {
+  deferThrough = false,   // hold each through outline's last lap back for the separation pass
+): DeferredThrough[] {
+  const deferred: DeferredThrough[] = []
   // The section helper owns the output sink, but the geometry helpers below are
   // shared across tool groups, so the sink is a binding they close over and each
   // section fills in before running. Assigned synchronously inside section().
@@ -1119,12 +1160,30 @@ function emitRoutes(
       // skin like the part perimeters: step down to thickness − skin, then one more
       // lap through — never the whole board plus break-through in a single lap.
       const skinZ = !r.clear && r.depth >= thickness - 0.01 && p.onion_skin_z > 0 && p.onion_skin_z < thickness ? thickness - p.onion_skin_z : null
+      // With deferThrough the through lap is NOT cut here: it is handed back and
+      // runs in the perimeter separation pass, just before that part's own
+      // outline is separated. Cut through here, a door's thin frame lost its
+      // middle before the full-depth outline roughing and moved under the cutter
+      // (RHK6583-R3 mirror doors, 2026-12-04).
       const zs: number[] = []
       if (skinZ != null) {
         const n = Math.max(1, Math.ceil(skinZ / Math.max(0.5, step)))
         for (let i = 1; i <= n; i++) zs.push(-Math.min(skinZ, i * step))
-        zs.push(-depth)
-        c(`Through cut-out in ${r.label} - leave ${f(p.onion_skin_z)} onion skin, then cut through`)
+        if (deferThrough) {
+          c(`Through cut-out in ${r.label} - leave ${f(p.onion_skin_z)} onion skin, cut through with the part`)
+          const lines: string[] = [sanitiseComment(`Through cut-out in ${r.label} - cut through onion skin`, p.max_comment_length)]
+          const sink = emit
+          emit = s => { lines.push(s) }
+          emit(`G0 X${f(mapX(pts[0].x))} Y${f(mapY(pts[0].y))} Z${fz(safeZ)}`)
+          emit(`G1 Z${fz(-depth)} F${plungeFeed}`)
+          runPath(pts, -depth, 1)
+          emit(`G0 Z${fz(safeZ)}`)
+          emit = sink
+          deferred.push({ partKey: r.partKey, toolNumber: toolN, toolDiameter: r.toolDiameter, rpm: r.rpm ?? rs[0].rpm, lines })
+        } else {
+          zs.push(-depth)
+          c(`Through cut-out in ${r.label} - leave ${f(p.onion_skin_z)} onion skin, then cut through`)
+        }
       } else for (let i = 1; i <= passes; i++) zs.push(-Math.min(depth, i * step))
       for (let i = 1; i <= zs.length; i++) {
         const z = zs[i - 1]
@@ -1145,6 +1204,7 @@ function emitRoutes(
     }
     }, rs[0].rpm)
   }
+  return deferred
 }
 
 // Anderson gang-drilling section (spec §3, §7). Detects gangable runs, then for
